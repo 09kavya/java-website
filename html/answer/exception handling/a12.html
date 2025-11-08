@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Program - Example of Multiple Catch</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Program to Show an Example of Multiple Catch Blocks</h1>
+
+    <h2>Program:</h2>
+<pre>
+public class MultipleCatchExample {
+
+    public static void main(String[] args) {
+        int[] numbers = {1, 2, 3};
+        String str = null;
+
+        try {
+            // Arithmetic exception
+            int result = numbers[1] / 0;
+
+            // Null pointer exception
+            System.out.println(str.length());
+
+            // Array index out of bounds exception
+            System.out.println(numbers[5]);
+
+        } catch (ArithmeticException e) {
+            System.out.println("ArithmeticException caught: " + e.getMessage());
+        } catch (NullPointerException e) {
+            System.out.println("NullPointerException caught: " + e.getMessage());
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("ArrayIndexOutOfBoundsException caught: " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("Generic Exception caught: " + e.getMessage());
+        }
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+ArithmeticException caught: / by zero
+</pre>
+
+<p><strong>Explanation:</strong></p>
+<ul>
+  <li>This program demonstrates multiple <code>catch</code> blocks handling different types of exceptions.</li>
+  <li>The first exception encountered (ArithmeticException) is caught by its respective catch block.</li>
+  <li>If another exception occurs, the corresponding catch block will handle it.</li>
+  <li>The generic <code>Exception</code> catch block can catch any other unexpected exceptions.</li>
+</ul>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Count Number of Digits | Java Program</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Tutorial</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Tutorial</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>64. Write a Java program that reads a positive integer and counts the number of digits</h1>
+    <p>This program takes a positive integer as input and counts how many digits it contains.</p>
+
+    <h2>Program:</h2>
+    <pre>
+import java.util.Scanner;
+
+public class CountDigits {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a positive integer: ");
+        int num = sc.nextInt();
+
+        int count = 0;
+        int temp = num;
+
+        while (temp > 0) {
+            temp = temp / 10;
+            count++;
+        }
+
+        System.out.println("Number of digits: " + count);
+    }
+}
+    </pre>
+
+    <h2>Output :</h2>
+    <pre>
+Enter a positive integer: 4589
+Number of digits: 4
+    </pre>
+  </main>
+
+</body>
+</html>

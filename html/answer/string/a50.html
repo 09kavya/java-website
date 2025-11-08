@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Multithreading Programs 1-5</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Multithreading Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header> -->
+
+  <main>
+    <h1>Java String Programs </h1>
+
+    <h2>50. Create an object StringBuffer class to show functionality of insert, append, delete and replace functions</h2>
+<pre>
+ class Main {
+    public static void main(String[] args) {
+        // Create StringBuffer object
+        StringBuffer sb = new StringBuffer("Hello");
+
+        System.out.println("Original StringBuffer: " + sb);
+
+        // 1. Append - add text at the end
+        sb.append(" World");
+        System.out.println("After append: " + sb);
+
+        // 2. Insert - add text at a specific position
+        sb.insert(6, "Java ");
+        System.out.println("After insert: " + sb);
+
+        // 3. Delete - remove characters from start index to end index (exclusive)
+        sb.delete(6, 11); // removes "Java "
+        System.out.println("After delete: " + sb);
+
+        // 4. Replace - replace characters from start index to end index with new text
+        sb.replace(0, 5, "Hi");
+        System.out.println("After replace: " + sb);
+    }
+}
+
+</pre>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator | Java Program</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Tutorial</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Tutorial</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>68. Write a Java program to create a simple calculator</h1>
+    <p>This program performs addition, subtraction, multiplication, or division based on user input.</p>
+
+    <h2>Program:</h2>
+    <pre>
+import java.util.Scanner;
+
+public class SimpleCalculator {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+        System.out.print("Enter first number: ");
+        double num1 = sc.nextDouble();
+        
+        System.out.print("Enter second number: ");
+        double num2 = sc.nextDouble();
+        
+        System.out.print("Enter operation (+, -, *, /): ");
+        char op = sc.next().charAt(0);
+        
+        double result;
+        
+        switch(op) {
+            case '+':
+                result = num1 + num2;
+                break;
+            case '-':
+                result = num1 - num2;
+                break;
+            case '*':
+                result = num1 * num2;
+                break;
+            case '/':
+                if(num2 != 0) {
+                    result = num1 / num2;
+                } else {
+                    System.out.println("Error! Division by zero.");
+                    return;
+                }
+                break;
+            default:
+                System.out.println("Invalid operation!");
+                return;
+        }
+        
+        System.out.println("Result: " + result);
+    }
+}
+    </pre>
+
+    <h2>Output (Example):</h2>
+    <pre>
+Enter first number: 10
+Enter second number: 5
+Enter operation (+, -, *, /): *
+Result: 50.0
+    </pre>
+  </main>
+
+</body>
+</html>

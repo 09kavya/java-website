@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Multithreading Programs 1-5</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Multithreading Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header> -->
+
+  <main>
+    <h1>Java String Programs </h1>
+
+    <h2>5. Program to append the string using StringBuffer class</h2>
+<pre>
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter first string: ");
+        String str1 = sc.nextLine();
+
+        System.out.print("Enter second string to append: ");
+        String str2 = sc.nextLine();
+
+        // Create StringBuffer object with first string
+        StringBuffer sb = new StringBuffer(str1);
+
+        // Append second string
+        sb.append(str2);
+
+        System.out.println("After appending: " + sb);
+
+        sc.close();
+    }
+}
+
+</pre>
+
+
+
+  </main>
+
+</body>
+</html>

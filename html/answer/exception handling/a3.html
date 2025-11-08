@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Program - File Reading with Exception</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Program to Read a File and Throw Exception if File Not Found</h1>
+
+    <h2>Program:</h2>
+<pre>
+import java.io.*;
+
+public class FileReadExample {
+    
+    public static void readFile(String fileName) throws FileNotFoundException {
+        File file = new File(fileName);
+        if (!file.exists()) {
+            throw new FileNotFoundException("File not found: " + fileName);
+        }
+        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                System.out.println(line);
+            }
+        } catch (IOException e) {
+            System.out.println("Error reading file: " + e.getMessage());
+        }
+    }
+
+    public static void main(String[] args) {
+        String fileName = "sample.txt"; // Replace with your file name
+
+        try {
+            readFile(fileName);
+        } catch (FileNotFoundException e) {
+            System.out.println("Exception caught: " + e.getMessage());
+        }
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+If "sample.txt" exists:
+(Line by line content of the file will be printed)
+
+If "sample.txt" does NOT exist:
+Exception caught: File not found: sample.txt
+</pre>
+
+    <p><strong>Explanation:</strong></p>
+    <ul>
+      <li>The <code>readFile</code> method checks if the file exists.</li>
+      <li>If the file does not exist, it throws a <code>FileNotFoundException</code>.</li>
+      <li>The <code>try-catch</code> block in <code>main</code> handles the exception and prints a message.</li>
+    </ul>
+  </main>
+
+</body>
+</html>

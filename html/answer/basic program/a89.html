@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Common Elements | Java Program</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+  <style>
+    pre {
+      line-height: 1.8;
+      background-color: #f8f8f8;
+      padding: 15px 15px 15px 30px; 
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    main h1, main h2, main p {
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <a href="#" class="nav-logo">
+      <i class="fa-brands fa-java"></i>
+      <h2 class="logo-text">Java Tutorial</h2>
+    </a>
+    <ul class="navmenu">
+      <li><a href="index.html" class="item-link">Home</a></li>
+      <li><a href="java-programs.html" class="item-link">Tutorial</a></li>
+      <li><a href="about.html" class="item-link">About</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h1>89. Write a Java program to find the common elements between two arrays</h1>
+  <p>This program finds elements that are common in two integer arrays.</p>
+
+  <h2>Program:</h2>
+  <pre>
+import java.util.Arrays;
+
+public class CommonElements {
+    public static void main(String[] args) {
+        int[] arr1 = {1, 2, 3, 4, 5};
+        int[] arr2 = {3, 4, 5, 6, 7};
+
+        System.out.print("Common elements: ");
+        for (int i : arr1) {
+            for (int j : arr2) {
+                if (i == j) {
+                    System.out.print(i + " ");
+                    break;
+                }
+            }
+        }
+    }
+}
+  </pre>
+
+  <h2>Output:</h2>
+  <pre>
+Common elements: 3 4 5
+  </pre>
+</main>
+
+</body>
+</html>

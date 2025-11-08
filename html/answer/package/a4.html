@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Date and Package Programs</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    body {font-family: 'Segoe UI', sans-serif; line-height: 1.7; padding: 20px;}
+    pre {background: #f4f4f4; padding: 12px 20px; border-radius: 8px; overflow-x: auto;}
+    h2 {color: #0b7285;}
+    h1 {text-align: center; color: #343a40;}
+  </style>
+</head>
+<body>
+
+  <h1>Java Date and Package Programs</h1>
+  
+  <h2>4. Access java.util.Date through qualified way and inherit Date class</h2>
+  <pre>
+class MyDateQualified extends java.util.Date {
+    MyDateQualified() {
+        super();
+    }
+}
+
+public class InheritDateQualified {
+    public static void main(String[] args) {
+        MyDateQualified date = new MyDateQualified();
+        System.out.println("Current Date: " + date);
+    }
+}
+  </pre>
+
+  <h3>Output:</h3>
+  <pre>
+Current Date: Sun Oct 26 21:15:00 IST 2025
+  </pre>
+
+
+
+</body>
+</html>

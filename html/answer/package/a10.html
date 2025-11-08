@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Package Programs (6–10)</title>
+  <style>
+    body {font-family: 'Segoe UI', sans-serif; line-height: 1.7; padding: 20px; background: #f9f9f9;}
+    pre {background: #f4f4f4; padding: 12px 20px; border-radius: 8px; overflow-x: auto;}
+    h2 {color: #0b7285;}
+    h1 {text-align: center; color: #343a40;}
+  </style>
+</head>
+<body>
+
+  <h1>Java Package Programs</h1>
+
+  <h2>10. Package with public class and public members accessed in another class</h2>
+  <pre>
+// File: mypackage/PublicExample.java
+package mypackage;
+
+public class PublicExample {
+    public void message() {
+        System.out.println("Public class and members accessed successfully!");
+    }
+}
+
+// File: TestPublic.java
+import mypackage.PublicExample;
+
+public class TestPublic {
+    public static void main(String[] args) {
+        PublicExample obj = new PublicExample();
+        obj.message();
+    }
+}
+  </pre>
+
+  <h3>Output:</h3>
+  <pre>
+Public class and members accessed successfully!
+  </pre>
+
+</body>
+</html>

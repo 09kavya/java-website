@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cube of Numbers | Java Program</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Tutorial</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Tutorial</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>60. Cube of Numbers</h1>
+    <p>Write a Java program to display the cube of numbers up to a given integer.</p>
+
+    <h2>Program:</h2>
+    <pre>
+import java.util.Scanner;
+
+public class CubeNumbers {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a number: ");
+        int n = sc.nextInt();
+
+        for(int i=1; i<=n; i++) {
+            System.out.println("Number is: " + i + " and cube is: " + (i*i*i));
+        }
+    }
+}
+    </pre>
+
+    <h2>Output (example):</h2>
+    <pre>
+Enter a number: 5
+Number is: 1 and cube is: 1
+Number is: 2 and cube is: 8
+Number is: 3 and cube is: 27
+Number is: 4 and cube is: 64
+Number is: 5 and cube is: 125
+    </pre>
+  </main>
+
+</body>
+</html>

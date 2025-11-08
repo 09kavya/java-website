@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compound Interest | Java Program</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Tutorial</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Tutorial</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>47. Java Program to Calculate Compound Interest</h1>
+    <p>Write a Java program to calculate compound interest.</p>
+
+    <h2>Program:</h2>
+    <pre>
+import java.util.Scanner;
+
+public class CompoundInterest {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter principal amount: ");
+        double principal = sc.nextDouble();
+
+        System.out.print("Enter rate of interest (in %): ");
+        double rate = sc.nextDouble();
+
+        System.out.print("Enter time (in years): ");
+        double time = sc.nextDouble();
+
+        System.out.print("Enter number of times interest applied per year: ");
+        double n = sc.nextDouble();
+
+        double amount = principal * Math.pow(1 + (rate/100)/n, n*time);
+        double interest = amount - principal;
+
+        System.out.println("Compound Interest = " + interest);
+        System.out.println("Total Amount = " + amount);
+    }
+}
+    </pre>
+
+    <h2>Output:</h2>
+    <pre>
+Enter principal amount: 10000
+Enter rate of interest (in %): 5
+Enter time (in years): 2
+Enter number of times interest applied per year: 4
+Compound Interest = 1040.743125
+Total Amount = 11040.743125
+    </pre>
+  </main>
+
+</body>
+</html>

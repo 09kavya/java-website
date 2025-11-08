@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product of Two Numbers</title>
+<link rel="stylesheet" href="answer-style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<body>
+
+<header>
+    <nav class="navbar section-content">
+        <a href="#" class="nav-logo">
+            <i class="fa-brands fa-java"></i>
+            <h2 class="logo-text">Java Tutorial</h2>
+        </a>
+        <ul class="navmenu">
+            <li class="nav-item"><a href="index.html" class="item-link">Home</a></li>
+            <li class="nav-item"><a href="java-programs.html" class="item-link">Tutorial</a></li>
+            <li class="nav-item"><a href="about.html" class="item-link">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="answer-content">
+    <h1>Question 3:</h1>
+    <p class="question">Write a Java program that takes two numbers and display the product of two numbers.</p>
+
+    <h2>Solution:</h2>
+    <pre class="code">
+import java.util.Scanner;
+
+public class ProductTwoNumbers {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter first number: ");
+        int num1 = sc.nextInt();
+        System.out.print("Enter second number: ");
+        int num2 = sc.nextInt();
+        int product = num1 * num2;
+        System.out.println("Product of two numbers: " + product);
+    }
+}
+    </pre>
+
+    <h2>Output:</h2>
+    <p class="output">
+        Enter first number: 5 <br>
+        Enter second number: 10 <br>
+        Product of two numbers: 50
+    </p>
+</main>
+
+</body>
+</html>

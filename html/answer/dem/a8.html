@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Program - Check Boxes and Radio Buttons</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Program to Create Check Boxes and Radio Buttons</h1>
+
+    <h2>Program:</h2>
+<pre>
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class CheckBoxRadioButtonExample {
+    public static void main(String[] args) {
+        JFrame frame = new JFrame("Check Boxes and Radio Buttons");
+        frame.setSize(400, 250);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setLayout(new FlowLayout());
+
+        // Check Boxes
+        JCheckBox checkBox1 = new JCheckBox("Option A");
+        JCheckBox checkBox2 = new JCheckBox("Option B");
+
+        // Radio Buttons
+        JRadioButton radio1 = new JRadioButton("Choice 1");
+        JRadioButton radio2 = new JRadioButton("Choice 2");
+        ButtonGroup group = new ButtonGroup();
+        group.add(radio1);
+        group.add(radio2);
+
+        JButton button = new JButton("Show Selected");
+        JLabel label = new JLabel("Selected: None");
+
+        button.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                String selected = "";
+                if (checkBox1.isSelected()) selected += checkBox1.getText() + " ";
+                if (checkBox2.isSelected()) selected += checkBox2.getText() + " ";
+                if (radio1.isSelected()) selected += radio1.getText() + " ";
+                if (radio2.isSelected()) selected += radio2.getText() + " ";
+                label.setText("Selected: " + (selected.isEmpty() ? "None" : selected));
+            }
+        });
+
+        frame.add(checkBox1);
+        frame.add(checkBox2);
+        frame.add(radio1);
+        frame.add(radio2);
+        frame.add(button);
+        frame.add(label);
+
+        frame.setVisible(true);
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+A window (frame) opens with:
+- Two Check Boxes labeled "Option A" and "Option B".
+- Two Radio Buttons labeled "Choice 1" and "Choice 2".
+- A Button labeled "Show Selected".
+- When you click the button, the label updates to show all selected options (both check boxes and the selected radio button).
+</pre>
+  </main>
+
+</body>
+</html>

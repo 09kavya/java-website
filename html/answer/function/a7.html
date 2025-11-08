@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Program - Validate Password</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Method to Check Whether a String is a Valid Password</h1>
+
+    <h2>Program:</h2>
+<pre>
+import java.util.Scanner;
+
+public class PasswordValidator {
+
+    public static boolean isValidPassword(String password) {
+        // Password rules:
+        // 1. At least 8 characters
+        // 2. Contains at least one uppercase letter
+        // 3. Contains at least one lowercase letter
+        // 4. Contains at least one digit
+        // 5. Contains at least one special character (!@#$%^&*)
+        if (password.length() &lt; 8) return false;
+        if (!password.matches(".*[A-Z].*")) return false;
+        if (!password.matches(".*[a-z].*")) return false;
+        if (!password.matches(".*\\d.*")) return false;
+        if (!password.matches(".*[!@#$%^&*].*")) return false;
+        return true;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a password to validate: ");
+        String input = sc.nextLine();
+        sc.close();
+
+        if (isValidPassword(input)) {
+            System.out.println("Password is valid.");
+        } else {
+            System.out.println("Password is invalid. It must be at least 8 characters and include uppercase, lowercase, digit, and special character.");
+        }
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+Enter a password to validate: Abc123!
+Password is invalid. It must be at least 8 characters and include uppercase, lowercase, digit, and special character.
+
+Enter a password to validate: Abc123$%
+Password is valid.
+</pre>
+
+<p><strong>Explanation:</strong></p>
+<ul>
+  <li>The method <code>isValidPassword</code> checks for all rules of a strong password.</li>
+  <li>It uses **regular expressions** to validate uppercase, lowercase, digits, and special characters.</li>
+  <li>The <code>main</code> method reads user input and prints whether the password is valid or invalid.</li>
+</ul>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Program - Count Words in a String</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Method to Count All the Words in a String</h1>
+
+    <h2>Program:</h2>
+<pre>
+import java.util.Scanner;
+
+public class WordCounter {
+
+    public static int countWords(String str) {
+        if (str == null || str.isEmpty()) {
+            return 0;
+        }
+        String[] words = str.trim().split("\\s+"); // Split by spaces
+        return words.length;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a string: ");
+        String input = sc.nextLine();
+        sc.close();
+
+        int wordCount = countWords(input);
+        System.out.println("Total number of words: " + wordCount);
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+Enter a string: Java is a powerful programming language
+Total number of words: 6
+
+Enter a string:    Hello   world  
+Total number of words: 2
+</pre>
+
+<p><strong>Explanation:</strong></p>
+<ul>
+  <li>The method <code>countWords</code> trims the input string and splits it using whitespace as the delimiter.</li>
+  <li>It then returns the length of the resulting array, which represents the total number of words.</li>
+  <li>Handles multiple spaces and empty strings properly.</li>
+</ul>
+
+  </main>
+
+</body>
+</html>

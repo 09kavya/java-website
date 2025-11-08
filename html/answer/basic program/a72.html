@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trim String | Java Program</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Tutorial</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Tutorial</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>72. Write a Java program to trim a string (remove whitespaces)</h1>
+    <p>This program reads a string from the user and removes leading and trailing whitespaces using the <code>trim()</code> method.</p>
+
+    <h2>Program:</h2>
+    <pre>
+import java.util.Scanner;
+
+public class TrimStringExample {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+        System.out.print("Enter a string with spaces: ");
+        String input = sc.nextLine();
+        
+        String trimmedString = input.trim();
+        
+        System.out.println("Trimmed String: '" + trimmedString + "'");
+    }
+}
+    </pre>
+
+    <h2>Output (Example):</h2>
+    <pre>
+Enter a string with spaces:    hello world    
+Trimmed String: 'hello world'
+    </pre>
+  </main>
+
+</body>
+</html>

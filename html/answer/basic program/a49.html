@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commission Percentage | Java Program</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Tutorial</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Tutorial</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>49. Java Program to Calculate Commission Percentage</h1>
+    <p>Write a Java program to calculate commission percentage based on sales.</p>
+
+    <h2>Program:</h2>
+    <pre>
+import java.util.Scanner;
+
+public class CommissionPercentage {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter total sales amount: ");
+        double sales = sc.nextDouble();
+
+        System.out.print("Enter commission received: ");
+        double commission = sc.nextDouble();
+
+        double commissionPercentage = (commission / sales) * 100;
+        System.out.println("Commission Percentage = " + commissionPercentage + "%");
+    }
+}
+    </pre>
+
+    <h2>Output:</h2>
+    <pre>
+Enter total sales amount: 50000
+Enter commission received: 2500
+Commission Percentage = 5.0%
+    </pre>
+  </main>
+
+</body>
+</html>

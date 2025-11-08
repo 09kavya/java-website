@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Applet Programs (11–14)</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #f9fafb; line-height: 1.7; padding: 20px; }
+    h1 { text-align: center; color: #1d3557; }
+    h2 { color: #0077b6; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+  </style>
+</head>
+<body>
+
+<h1>Java Applet Programs </h1>
+
+<!-- Program 14 -->
+<h2>14. Create an applet to display a digital clock</h2>
+<pre><code>
+// File: DigitalClockApplet.java
+import java.applet.Applet;
+import java.awt.*;
+import java.util.*;
+
+/*
+<applet code="DigitalClockApplet.class" width="300" height="150">
+</applet>
+*/
+
+public class DigitalClockApplet extends Applet implements Runnable {
+    Thread t = null;
+    boolean stopFlag;
+    String time = "";
+
+    public void start() {
+        t = new Thread(this);
+        stopFlag = false;
+        t.start();
+    }
+
+    public void run() {
+        while(!stopFlag) {
+            Calendar cal = Calendar.getInstance();
+            time = String.format("%02d:%02d:%02d", 
+                cal.get(Calendar.HOUR_OF_DAY),
+                cal.get(Calendar.MINUTE),
+                cal.get(Calendar.SECOND));
+            repaint();
+            try {
+                Thread.sleep(1000);
+            } catch(InterruptedException e) {}
+        }
+    }
+
+    public void paint(Graphics g) {
+        g.setFont(new Font("Courier New", Font.BOLD, 26));
+        g.drawString(time, 100, 80);
+    }
+
+    public void stop() {
+        stopFlag = true;
+        t = null;
+    }
+}
+</code></pre>
+
+<h3>Output:</h3>
+<pre>
+Displays a live digital clock that updates every second.
+</pre>
+
+</body>
+</html>

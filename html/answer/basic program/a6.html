@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swap Two Variables</title>
+<link rel="stylesheet" href="answer-style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<body>
+
+<header>
+    <nav class="navbar section-content">
+        <a href="#" class="nav-logo">
+            <i class="fa-brands fa-java"></i>
+            <h2 class="logo-text">Java Tutorial</h2>
+        </a>
+        <ul class="navmenu">
+            <li class="nav-item"><a href="index.html" class="item-link">Home</a></li>
+            <li class="nav-item"><a href="java-programs.html" class="item-link">Tutorial</a></li>
+            <li class="nav-item"><a href="about.html" class="item-link">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="answer-content">
+    <h1>Question 6:</h1>
+    <p class="question">Write a Java program to swap two variables.</p>
+
+    <h2>Solution:</h2>
+    <pre class="code">
+import java.util.Scanner;
+
+public class SwapTwoVariables {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter first variable (a): ");
+        int a = sc.nextInt();
+        System.out.print("Enter second variable (b): ");
+        int b = sc.nextInt();
+
+        // Swapping
+        int temp = a;
+        a = b;
+        b = temp;
+
+        System.out.println("After swapping:");
+        System.out.println("a = " + a);
+        System.out.println("b = " + b);
+    }
+}
+    </pre>
+
+    <h2>Output:</h2>
+    <p class="output">
+        Enter first variable (a): 10 <br>
+        Enter second variable (b): 20 <br>
+        After swapping: <br>
+        a = 20 <br>
+        b = 10
+    </p>
+</main>
+
+</body>
+</html>

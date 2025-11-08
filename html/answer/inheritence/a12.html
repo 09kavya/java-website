@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Super, Overriding & Abstract Programs (11–20)</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #fdfdfd; color: #222; padding: 25px; line-height: 1.7; }
+    h1 { text-align: center; color: #1d3557; }
+    h2 { color: #0077b6; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 40px 0; }
+  </style>
+</head>
+<body>
+
+<h1>Java Super, Overriding & Abstract Programs</h1>
+
+<!-- Program 12 -->
+<h2>12. Example of super function (calling superclass constructor)</h2>
+<pre><code>
+class Animal {
+    Animal() {
+        System.out.println("Animal constructor");
+    }
+}
+
+class Dog extends Animal {
+    Dog() {
+        super();  // Call superclass constructor
+        System.out.println("Dog constructor");
+    }
+
+    public static void main(String[] args) {
+        Dog d = new Dog();
+    }
+}
+</code></pre>
+<b>Output:</b>
+<pre>
+Animal constructor
+Dog constructor
+</pre>
+
+</body>
+</html>

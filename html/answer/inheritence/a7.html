@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Inheritance Programs (1–10)</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #fafafa; color: #222; padding: 25px; line-height: 1.7; }
+    h1 { text-align: center; color: #1d3557; }
+    h2 { color: #0077b6; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 40px 0; }
+  </style>
+</head>
+<body>
+
+<h1>Java Inheritance Programs </h1>
+
+
+<!-- Program 7 -->
+<h2>7. Person → Employee (Overriding getLastName)</h2>
+<pre><code>
+// File: Person.java
+class Person {
+    String firstName = "Kavya";
+    String lastName = "Negi";
+
+    String getFirstName() { return firstName; }
+    String getLastName() { return lastName; }
+}
+
+class Employee extends Person {
+    String jobTitle = "Developer";
+    int empId = 101;
+
+    int getEmployeeId() { return empId; }
+
+    String getLastName() {
+        return super.getLastName() + " - " + jobTitle;
+    }
+
+    public static void main(String[] args) {
+        Employee e = new Employee();
+        System.out.println("Name: " + e.getFirstName() + " " + e.getLastName());
+        System.out.println("Employee ID: " + e.getEmployeeId());
+    }
+}
+</code></pre>
+<b>Output:</b>
+<pre>
+Name: Kavya Negi - Developer
+Employee ID: 101
+</pre>
+
+
+
+</body>
+</html>

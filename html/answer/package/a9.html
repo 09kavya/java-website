@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Package Programs (6–10)</title>
+  <style>
+    body {font-family: 'Segoe UI', sans-serif; line-height: 1.7; padding: 20px; background: #f9f9f9;}
+    pre {background: #f4f4f4; padding: 12px 20px; border-radius: 8px; overflow-x: auto;}
+    h2 {color: #0b7285;}
+    h1 {text-align: center; color: #343a40;}
+  </style>
+</head>
+<body>
+
+  <h1>Java Package Programs</h1>
+  
+  <!-- Program 9 -->
+  <h2>9. Nested package (c4.sample) with public class and protected members</h2>
+  <pre>
+// File: c4/sample/NestedExample.java
+package c4.sample;
+
+public class NestedExample {
+    protected void show() {
+        System.out.println("Inside nested package c4.sample");
+    }
+}
+
+// File: TestNested.java
+import c4.sample.NestedExample;
+
+public class TestNested extends NestedExample {
+    public static void main(String[] args) {
+        TestNested obj = new TestNested();
+        obj.show();
+    }
+}
+  </pre>
+
+  <h3>Output:</h3>
+  <pre>
+Inside nested package c4.sample
+  </pre>
+
+  
+  <!-- Program 10 -->
+  
+</body>
+</html>

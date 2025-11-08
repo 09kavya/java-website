@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Inheritance Programs (1–10)</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #fafafa; color: #222; padding: 25px; line-height: 1.7; }
+    h1 { text-align: center; color: #1d3557; }
+    h2 { color: #0077b6; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 40px 0; }
+  </style>
+</head>
+<body>
+
+<h1>Java Inheritance Programs </h1>
+
+<!-- Program 4 -->
+<h2>4. Employee → HRManager (Overriding work + new method)</h2>
+<pre><code>
+// File: Employee.java
+class Employee {
+    void work() {
+        System.out.println("Employee is working...");
+    }
+
+    double getSalary() {
+        return 40000;
+    }
+}
+
+class HRManager extends Employee {
+    void work() {
+        System.out.println("HR Manager is managing employees.");
+    }
+
+    void addEmployee() {
+        System.out.println("Adding a new employee record.");
+    }
+
+    public static void main(String[] args) {
+        HRManager hr = new HRManager();
+        hr.work();
+        hr.addEmployee();
+        System.out.println("Salary: " + hr.getSalary());
+    }
+}
+</code></pre>
+<b>Output:</b>
+<pre>
+HR Manager is managing employees.
+Adding a new employee record.
+Salary: 40000.0
+</pre>
+
+
+</body>
+</html>

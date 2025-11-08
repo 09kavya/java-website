@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Program - Button and Display Image</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Program to Create a Button and Display Image in the Frame</h1>
+
+    <h2>Program:</h2>
+<pre>
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class ButtonImageExample {
+    public static void main(String[] args) {
+        JFrame frame = new JFrame("Button and Image Example");
+        frame.setSize(500, 400);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setLayout(new FlowLayout());
+
+        JButton button = new JButton("Click to Show Image");
+        JLabel imageLabel = new JLabel();
+
+        button.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                ImageIcon image = new ImageIcon("example.jpg"); // replace with your image path
+                imageLabel.setIcon(image);
+            }
+        });
+
+        frame.add(button);
+        frame.add(imageLabel);
+
+        frame.setVisible(true);
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+A window (frame) opens with:
+- A Button labeled "Click to Show Image".
+- When you click the button, an image appears below it in the frame.
+</pre>
+  </main>
+
+</body>
+</html>

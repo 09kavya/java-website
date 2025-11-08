@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Abstract Class Programs 21–26</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #fdfdfd; color: #222; padding: 25px; line-height: 1.7; }
+    h1 { text-align: center; color: #1d3557; }
+    h2 { color: #0077b6; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 40px 0; }
+  </style>
+</head>
+<body>
+
+<h1>Java Abstract Class Programs </h1>
+
+<!-- Program 21 -->
+<h2>21. Abstract class Vehicle → Car & Motorcycle</h2>
+<pre><code>
+abstract class Vehicle {
+    abstract void startEngine();
+    abstract void stopEngine();
+}
+
+class Car extends Vehicle {
+    void startEngine() { System.out.println("Car engine started"); }
+    void stopEngine() { System.out.println("Car engine stopped"); }
+}
+
+class Motorcycle extends Vehicle {
+    void startEngine() { System.out.println("Motorcycle engine started"); }
+    void stopEngine() { System.out.println("Motorcycle engine stopped"); }
+}
+
+class TestVehicle {
+    public static void main(String[] args) {
+        Vehicle c = new Car();
+        Vehicle m = new Motorcycle();
+        c.startEngine(); c.stopEngine();
+        m.startEngine(); m.stopEngine();
+    }
+}
+</code></pre>
+<b>Output:</b>
+<pre>
+Car engine started
+Car engine stopped
+Motorcycle engine started
+Motorcycle engine stopped
+</pre>
+
+</body>
+</html>

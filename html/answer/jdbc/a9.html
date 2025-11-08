@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java JDBC Programs - Advanced</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java JDBC Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java JDBC Programs - Advanced ResultSet & PreparedStatement</h1>
+
+<h2>9. Full CRUD using PreparedStatement:</h2>
+<pre>
+import java.sql.*;
+import java.util.Scanner;
+
+public class CRUDPreparedStatementExample {
+    public static void main(String[] args) {
+        String url = "jdbc:mysql://localhost:3306/testdb";
+        String username = "root";
+        String password = "your_password";
+
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            Connection conn = DriverManager.getConnection(url, username, password);
+
+            // Insert
+            String insertSQL = "INSERT INTO Students (name, age) VALUES (?, ?)";
+            PreparedStatement insertStmt = conn.prepareStatement(insertSQL);
+            insertStmt.setString(1, "Amit");
+            insertStmt.setInt(2, 20);
+            insertStmt.executeUpdate();
+            System.out.println("Inserted successfully.");
+
+            // Update
+            String updateSQL = "UPDATE Students SET age=? WHERE name=?";
+            PreparedStatement updateStmt = conn.prepareStatement(updateSQL);
+            updateStmt.setInt(1, 21);
+            updateStmt.setString(2, "Amit");
+            updateStmt.executeUpdate();
+            System.out.println("Updated successfully.");
+
+            // Delete
+            String deleteSQL = "DELETE FROM Students WHERE name=?";
+            PreparedStatement deleteStmt = conn.prepareStatement(deleteSQL);
+            deleteStmt.setString(1, "Amit");
+            deleteStmt.executeUpdate();
+            System.out.println("Deleted successfully.");
+
+            // Select
+            String selectSQL = "SELECT * FROM Students";
+            Statement stmt = conn.createStatement();
+            ResultSet rs = stmt.executeQuery(selectSQL);
+            System.out.println("ID\tName\tAge");
+            System.out.println("---------------------");
+            while(rs.next()) {
+                System.out.println(rs.getInt("id") + "\t" + rs.getString("name") + "\t" + rs.getInt("age"));
+            }
+
+            conn.close();
+        } catch (SQLException e) {
+            System.out.println("SQL Exception: " + e.getMessage());
+        }
+    }
+}
+</pre>
+
+    <h2>Sample Output:</h2>
+<pre>
+Inserted successfully.
+Updated successfully.
+Deleted successfully.
+ID    Name       Age
+---------------------
+2     Rahul Kumar 23
+4     Priya      22
+</pre>
+
+
+  </main>
+
+</body>
+</html>

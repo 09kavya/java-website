@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smiling Face Output</title>
+<link rel="stylesheet" href="answer-style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<body>
+
+<header>
+    <nav class="navbar section-content">
+        <a href="#" class="nav-logo">
+            <i class="fa-brands fa-java"></i>
+            <h2 class="logo-text">Java Tutorial</h2>
+        </a>
+        <ul class="navmenu">
+            <li class="nav-item"><a href="index.html" class="item-link">Home</a></li>
+            <li class="nav-item"><a href="java-programs.html" class="item-link">Tutorial</a></li>
+            <li class="nav-item"><a href="about.html" class="item-link">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="answer-content">
+    <h1>Question 15:</h1>
+    <p class="question">Java Program to Draw a Smiling Face using Graphics Class Methods</p>
+
+    <h2>Solution:</h2>
+    <pre class="code">
+import java.applet.Applet;
+import java.awt.Graphics;
+
+public class SmilingFaceApplet extends Applet {
+    public void paint(Graphics g) {
+        // Draw face outline
+        g.drawOval(50, 50, 200, 200);
+
+        // Draw eyes
+        g.fillOval(90, 100, 20, 20);
+        g.fillOval(190, 100, 20, 20);
+
+        // Draw smiling mouth
+        g.drawArc(100, 150, 100, 50, 180, 180);
+    }
+}
+    </pre>
+
+    <h2>Output:</h2>
+    <p class="output">☺️ Smiling face drawn using Graphics Class (Java Applet)</p>
+    <p class="note">*Output will appear as a circle with two eyes and a smiling arc when run as a Java Applet.*</p>
+</main>
+
+</body>
+</html>

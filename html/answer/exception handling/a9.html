@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Program - JDBC Driver Management Exception</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Program to Manage JDBC Driver with Path, Username, and Password</h1>
+
+    <h2>Program:</h2>
+<pre>
+import java.sql.*;
+
+class JDBCConnectionException extends Exception {
+    public JDBCConnectionException(String message) {
+        super(message);
+    }
+}
+
+public class JDBCDriverManager {
+
+    public static void connectToDatabase(String driverPath, String url, String user, String password) throws JDBCConnectionException {
+        try {
+            // Load JDBC driver dynamically
+            Class.forName(driverPath);
+            
+            Connection conn = DriverManager.getConnection(url, user, password);
+            System.out.println("Database connection successful!");
+            conn.close();
+        } catch (ClassNotFoundException e) {
+            throw new JDBCConnectionException("JDBC Driver not found: " + e.getMessage());
+        } catch (SQLException e) {
+            throw new JDBCConnectionException("Failed to connect to database: " + e.getMessage());
+        }
+    }
+
+    public static void main(String[] args) {
+        String driverPath = "com.mysql.cj.jdbc.Driver"; // Replace with your driver class
+        String url = "jdbc:mysql://localhost:3306/testdb"; // Replace with your DB URL
+        String user = "root"; // DB username
+        String password = "password"; // DB password
+
+        try {
+            connectToDatabase(driverPath, url, user, password);
+        } catch (JDBCConnectionException e) {
+            System.out.println("Exception caught: " + e.getMessage());
+        }
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+Case 1: Driver found and connection successful:
+Database connection successful!
+
+Case 2: Driver not found:
+Exception caught: JDBC Driver not found: com.mysql.cj.jdbc.Driver
+
+Case 3: Connection fails (wrong URL or credentials):
+Exception caught: Failed to connect to database: Access denied for user 'root'@'localhost' (using password: YES)
+</pre>
+
+    <p><strong>Explanation:</strong></p>
+    <ul>
+      <li>The <code>connectToDatabase</code> method loads the JDBC driver dynamically using <code>Class.forName()</code>.</li>
+      <li>Then it tries to connect using the given URL, username, and password.</li>
+      <li>If the driver is not found or connection fails, it throws a custom <code>JDBCConnectionException</code>.</li>
+      <li>The <code>try-catch</code> block in <code>main</code> handles these exceptions and prints the appropriate message.</li>
+    </ul>
+  </main>
+
+</body>
+</html>

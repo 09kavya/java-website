@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>137. Roman to Integer | Java Program</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>137. Write a Java Program to Convert Roman Number to an Integer Number</h1>
+
+    <h2>Program:</h2>
+<pre>
+import java.util.Scanner;
+import java.util.HashMap;
+
+public class RomanToInteger {
+    public static int romanToInt(String s) {
+        HashMap&lt;Character, Integer&gt; map = new HashMap&lt;&gt;();
+        map.put('I', 1);
+        map.put('V', 5);
+        map.put('X', 10);
+        map.put('L', 50);
+        map.put('C', 100);
+        map.put('D', 500);
+        map.put('M', 1000);
+
+        int result = 0;
+        for(int i = 0; i &lt; s.length(); i++) {
+            if(i &lt; s.length() - 1 &amp;&amp; map.get(s.charAt(i)) &lt; map.get(s.charAt(i+1))) {
+                result -= map.get(s.charAt(i));
+            } else {
+                result += map.get(s.charAt(i));
+            }
+        }
+        return result;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter Roman number: ");
+        String roman = sc.nextLine().toUpperCase();
+
+        int number = romanToInt(roman);
+        System.out.println("Integer value: " + number);
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+Enter Roman number: XIV
+Integer value: 14
+
+Enter Roman number: XC
+Integer value: 90
+</pre>
+
+  </main>
+
+</body>
+</html>

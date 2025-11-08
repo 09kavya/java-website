@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Square Root of Integer - Java Program</title>
+<link rel="stylesheet" href="answer-style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<body>
+
+<header>
+    <nav class="navbar section-content">
+        <a href="#" class="nav-logo">
+            <i class="fa-brands fa-java"></i>
+            <h2 class="logo-text">Java Tutorial</h2>
+        </a>
+        <ul class="navmenu">
+            <li class="nav-item"><a href="index.html" class="item-link">Home</a></li>
+            <li class="nav-item"><a href="java-programs.html" class="item-link">Tutorial</a></li>
+            <li class="nav-item"><a href="about.html" class="item-link">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="answer-content">
+    <h1>Question 23:</h1>
+    <p class="question">Write a Java program to compute the square root of a given integer.</p>
+
+    <h2>Solution:</h2>
+    <pre class="code">
+import java.util.Scanner;
+
+public class SquareRoot {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a number: ");
+        int num = sc.nextInt();
+
+        double result = Math.sqrt(num);
+
+        System.out.println("Square root of " + num + " is: " + result);
+    }
+}
+    </pre>
+
+    <h2>Output:</h2>
+    <p class="output">
+        Enter a number: 25<br>
+        Square root of 25 is: 5.0
+    </p>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Inheritance Programs (1–10)</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #fafafa; color: #222; padding: 25px; line-height: 1.7; }
+    h1 { text-align: center; color: #1d3557; }
+    h2 { color: #0077b6; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 40px 0; }
+  </style>
+</head>
+<body>
+
+<h1>Java Inheritance Programs </h1>
+
+
+<!-- Program 6 -->
+<h2>6. Animal → Cheetah (Overriding move)</h2>
+<pre><code>
+// File: AnimalMove.java
+class Animal {
+    void move() {
+        System.out.println("Animals can move");
+    }
+}
+
+class Cheetah extends Animal {
+    void move() {
+        System.out.println("Cheetah runs fast!");
+    }
+
+    public static void main(String[] args) {
+        Cheetah c = new Cheetah();
+        c.move();
+    }
+}
+</code></pre>
+<b>Output:</b>
+<pre>Cheetah runs fast!</pre>
+
+</body>
+</html>

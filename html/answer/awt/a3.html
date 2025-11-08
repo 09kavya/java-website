@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java AWT Program - Multiple Buttons with BorderLayout</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+       font-family: 'Courier New', monospace;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java AWT Program - Multiple Buttons with BorderLayout</h1>
+
+    <h2>Program:</h2>
+<pre>
+import java.awt.*;
+import java.awt.event.*;
+
+public class BorderLayoutExample {
+    public static void main(String[] args) {
+        Frame frame = new Frame("AWT Buttons with BorderLayout");
+        frame.setSize(400, 300);
+        frame.setLayout(new BorderLayout());
+
+        Button northButton = new Button("North");
+        Button southButton = new Button("South");
+        Button eastButton = new Button("East");
+        Button westButton = new Button("West");
+        Button centerButton = new Button("Center");
+
+        frame.add(northButton, BorderLayout.NORTH);
+        frame.add(southButton, BorderLayout.SOUTH);
+        frame.add(eastButton, BorderLayout.EAST);
+        frame.add(westButton, BorderLayout.WEST);
+        frame.add(centerButton, BorderLayout.CENTER);
+
+        frame.setVisible(true);
+
+        // Close the frame when window is closed
+        frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                frame.dispose();
+            }
+        });
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
++---------------------------------------------+
+|                  [North]                    |
+|---------------------------------------------|
+| [West]           [Center]            [East] |
+|---------------------------------------------|
+|                  [South]                    |
++---------------------------------------------+
+</pre>
+
+  </main>
+
+</body>
+</html>

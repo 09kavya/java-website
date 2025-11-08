@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Program - Check Middle Point</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Method to Check if One Integer is the Middle Point of Two Others</h1>
+
+    <h2>Program:</h2>
+<pre>
+import java.util.Scanner;
+import java.util.Arrays;
+
+public class MiddlePointChecker {
+
+    public static boolean isMiddle(int a, int b, int c) {
+        int[] arr = {a, b, c};
+        Arrays.sort(arr);
+        // Check if the middle element is exactly between the smallest and largest
+        return arr[1] == (arr[0] + arr[2]) / 2;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter first integer: ");
+        int num1 = sc.nextInt();
+        System.out.print("Enter second integer: ");
+        int num2 = sc.nextInt();
+        System.out.print("Enter third integer: ");
+        int num3 = sc.nextInt();
+        sc.close();
+
+        boolean result = isMiddle(num1, num2, num3);
+        System.out.println("Is one integer the middle point of the other two? " + result);
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+Enter first integer: 3
+Enter second integer: 7
+Enter third integer: 5
+Is one integer the middle point of the other two? true
+
+Enter first integer: 10
+Enter second integer: 20
+Enter third integer: 25
+Is one integer the middle point of the other two? false
+</pre>
+
+<p><strong>Explanation:</strong></p>
+<ul>
+  <li>The method <code>isMiddle</code> sorts the three integers.</li>
+  <li>It then checks if the middle element equals the average of the smallest and largest.</li>
+  <li>The <code>main</code> method reads three integers from the user and prints whether one is the middle point or not.</li>
+</ul>
+
+  </main>
+
+</body>
+</html>

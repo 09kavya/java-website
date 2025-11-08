@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Abstract Class Programs 21–26</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #fdfdfd; color: #222; padding: 25px; line-height: 1.7; }
+    h1 { text-align: center; color: #1d3557; }
+    h2 { color: #0077b6; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 40px 0; }
+  </style>
+</head>
+<body>
+
+<h1>Java Abstract Class Programs </h1>
+
+
+<!-- Program 25 -->
+<h2>25. Abstract class Bird → Eagle & Hawk</h2>
+<pre><code>
+abstract class Bird {
+    abstract void fly();
+    abstract void makeSound();
+}
+
+class Eagle extends Bird {
+    void fly() { System.out.println("Eagle soars high"); }
+    void makeSound() { System.out.println("Eagle screeches"); }
+}
+
+class Hawk extends Bird {
+    void fly() { System.out.println("Hawk glides"); }
+    void makeSound() { System.out.println("Hawk shrieks"); }
+}
+
+class TestBird {
+    public static void main(String[] args) {
+        Bird e = new Eagle();
+        Bird h = new Hawk();
+        e.fly(); e.makeSound();
+        h.fly(); h.makeSound();
+    }
+}
+</code></pre>
+<b>Output:</b>
+<pre>
+Eagle soars high
+Eagle screeches
+Hawk glides
+Hawk shrieks
+</pre>
+
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Program - Middle Character of a String</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Method to Display the Middle Character(s) of a String</h1>
+
+    <h2>Program:</h2>
+<pre>
+import java.util.Scanner;
+
+public class MiddleCharacter {
+
+    public static void displayMiddle(String str) {
+        int len = str.length();
+        if (len % 2 == 0) {
+            // Even length → two middle characters
+            int mid1 = len / 2 - 1;
+            int mid2 = len / 2;
+            System.out.println("Middle characters: " + str.charAt(mid1) + str.charAt(mid2));
+        } else {
+            // Odd length → one middle character
+            int mid = len / 2;
+            System.out.println("Middle character: " + str.charAt(mid));
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a string: ");
+        String input = sc.nextLine();
+        sc.close();
+
+        displayMiddle(input);
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+Case 1: Odd length string
+Enter a string: hello
+Middle character: l
+
+Case 2: Even length string
+Enter a string: python
+Middle characters: th
+</pre>
+
+<p><strong>Explanation:</strong></p>
+<ul>
+  <li>The method <code>displayMiddle</code> checks the length of the string.</li>
+  <li>If the length is odd, it prints the single middle character.</li>
+  <li>If the length is even, it prints the two middle characters.</li>
+  <li>Uses <code>charAt()</code> to extract characters at calculated positions.</li>
+</ul>
+
+  </main>
+
+</body>
+</html>

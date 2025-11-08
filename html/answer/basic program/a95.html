@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Even and Odd Count | Java Program</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+  <style>
+    pre {
+      line-height: 1.8;
+      background-color: #f8f8f8;
+      padding: 15px 15px 15px 30px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    main h1, main h2, main p {
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <a href="#" class="nav-logo">
+      <i class="fa-brands fa-java"></i>
+      <h2 class="logo-text">Java Tutorial</h2>
+    </a>
+    <ul class="navmenu">
+      <li><a href="index.html" class="item-link">Home</a></li>
+      <li><a href="java-programs.html" class="item-link">Tutorial</a></li>
+      <li><a href="about.html" class="item-link">About</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h1>95. Write a Java program to find the number of even and odd integers in a given array of integers</h1>
+  <p>This program counts how many numbers in an array are even and how many are odd.</p>
+
+  <h2>Program:</h2>
+  <pre>
+public class EvenOddCount {
+    public static void main(String[] args) {
+        int[] arr = {10, 25, 7, 45, 32};
+        int evenCount = 0;
+        int oddCount = 0;
+
+        for(int num : arr) {
+            if(num % 2 == 0) {
+                evenCount++;
+            } else {
+                oddCount++;
+            }
+        }
+
+        System.out.println("Number of even numbers: " + evenCount);
+        System.out.println("Number of odd numbers: " + oddCount);
+    }
+}
+  </pre>
+
+  <h2>Output:</h2>
+  <pre>
+Number of even numbers: 2
+Number of odd numbers: 3
+  </pre>
+</main>
+
+</body>
+</html>

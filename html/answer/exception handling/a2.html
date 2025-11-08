@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Program - Exception for Odd Number</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Program to Throw Exception if Number is Odd</h1>
+
+    <h2>Program:</h2>
+<pre>
+class OddNumberException extends Exception {
+    public OddNumberException(String message) {
+        super(message);
+    }
+}
+
+public class OddNumberChecker {
+    public static void checkEven(int number) throws OddNumberException {
+        if (number % 2 != 0) {
+            throw new OddNumberException("Odd number detected: " + number);
+        } else {
+            System.out.println("Even number: " + number);
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] numbers = {4, 7, 10, 13};
+
+        for (int num : numbers) {
+            try {
+                checkEven(num);
+            } catch (OddNumberException e) {
+                System.out.println("Exception caught: " + e.getMessage());
+            }
+        }
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+Even number: 4
+Exception caught: Odd number detected: 7
+Even number: 10
+Exception caught: Odd number detected: 13
+</pre>
+
+    <p><strong>Explanation:</strong></p>
+    <ul>
+      <li>The <code>checkEven</code> method checks if a number is even.</li>
+      <li>If the number is odd, it throws a custom <code>OddNumberException</code>.</li>
+      <li>The <code>try-catch</code> block in <code>main</code> handles the exception for each number.</li>
+    </ul>
+  </main>
+
+</body>
+</html>

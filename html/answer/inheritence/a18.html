@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Super, Overriding & Abstract Programs (11–20)</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #fdfdfd; color: #222; padding: 25px; line-height: 1.7; }
+    h1 { text-align: center; color: #1d3557; }
+    h2 { color: #0077b6; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 40px 0; }
+  </style>
+</head>
+<body>
+
+<h1>Java Super, Overriding & Abstract Programs</h1>
+<!-- Program 18 -->
+<h2>18. Abstract class Animal → Lion, Tiger, Deer (eat & sleep)</h2>
+<pre><code>
+abstract class Animal {
+    abstract void eat();
+    abstract void sleep();
+}
+
+class Lion extends Animal {
+    void eat() { System.out.println("Lion eats meat"); }
+    void sleep() { System.out.println("Lion sleeps 8 hrs"); }
+}
+
+class Tiger extends Animal {
+    void eat() { System.out.println("Tiger eats meat"); }
+    void sleep() { System.out.println("Tiger sleeps 9 hrs"); }
+}
+
+class Deer extends Animal {
+    void eat() { System.out.println("Deer eats grass"); }
+    void sleep() { System.out.println("Deer sleeps 7 hrs"); }
+}
+
+class TestAnimals {
+    public static void main(String[] args) {
+        Animal[] animals = { new Lion(), new Tiger(), new Deer() };
+        for(Animal a : animals) {
+            a.eat();
+            a.sleep();
+        }
+    }
+}
+</code></pre>
+<b>Output:</b>
+<pre>
+Lion eats meat
+Lion sleeps 8 hrs
+Tiger eats meat
+Tiger sleeps 9 hrs
+Deer eats grass
+Deer sleeps 7 hrs
+</pre>
+
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Applet Programs (6–10)</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #f9fafb; line-height: 1.7; padding: 20px; }
+    h1 { text-align: center; color: #1d3557; }
+    h2 { color: #0077b6; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+  </style>
+</head>
+<body>
+
+<h1>Java Applet Programs </h1>
+
+
+<!-- Program 9 -->
+<h2>9. Create an applet in Java to draw an oval</h2>
+<pre><code>
+// File: OvalApplet.java
+import java.applet.Applet;
+import java.awt.Graphics;
+
+/*
+<applet code="OvalApplet.class" width="300" height="200">
+</applet>
+*/
+
+public class OvalApplet extends Applet {
+    public void paint(Graphics g) {
+        g.drawOval(80, 50, 150, 100); // x, y, width, height
+    }
+}
+</code></pre>
+
+<h3>Output:</h3>
+<pre>
+An oval is drawn at the center of the applet window.
+</pre>
+
+
+</body>
+</html>

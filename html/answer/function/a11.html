@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Program - Check Consecutive Integers</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Method to Check Whether Three Integers are Consecutive</h1>
+
+    <h2>Program:</h2>
+<pre>
+import java.util.Scanner;
+import java.util.Arrays;
+
+public class ConsecutiveChecker {
+
+    public static boolean areConsecutive(int a, int b, int c) {
+        int[] arr = {a, b, c};
+        Arrays.sort(arr);
+        return (arr[1] == arr[0] + 1) &amp;&amp; (arr[2] == arr[1] + 1);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter first integer: ");
+        int num1 = sc.nextInt();
+        System.out.print("Enter second integer: ");
+        int num2 = sc.nextInt();
+        System.out.print("Enter third integer: ");
+        int num3 = sc.nextInt();
+        sc.close();
+
+        boolean result = areConsecutive(num1, num2, num3);
+        System.out.println("Are the numbers consecutive? " + result);
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+Enter first integer: 5
+Enter second integer: 7
+Enter third integer: 6
+Are the numbers consecutive? true
+
+Enter first integer: 10
+Enter second integer: 12
+Enter third integer: 11
+Are the numbers consecutive? true
+
+Enter first integer: 2
+Enter second integer: 5
+Enter third integer: 3
+Are the numbers consecutive? false
+</pre>
+
+<p><strong>Explanation:</strong></p>
+<ul>
+  <li>The method <code>areConsecutive</code> sorts the three integers.</li>
+  <li>Then it checks if the second number is one more than the first and the third is one more than the second.</li>
+  <li>The <code>main</code> method reads three integers from the user and displays whether they are consecutive or not.</li>
+</ul>
+
+  </main>
+
+</body>
+</html>

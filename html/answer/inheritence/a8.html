@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Inheritance Programs (1–10)</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #fafafa; color: #222; padding: 25px; line-height: 1.7; }
+    h1 { text-align: center; color: #1d3557; }
+    h2 { color: #0077b6; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 40px 0; }
+  </style>
+</head>
+<body>
+
+<h1>Java Inheritance Programs </h1>
+
+
+<!-- Program 8 -->
+<h2>8. Shape → Circle (Override getArea & getPerimeter)</h2>
+<pre><code>
+// File: Circle.java
+class Shape {
+    double getArea() { return 0; }
+    double getPerimeter() { return 0; }
+}
+
+class Circle extends Shape {
+    double radius;
+
+    Circle(double r) { radius = r; }
+
+    double getArea() {
+        return Math.PI * radius * radius;
+    }
+
+    double getPerimeter() {
+        return 2 * Math.PI * radius;
+    }
+
+    public static void main(String[] args) {
+        Circle c = new Circle(5);
+        System.out.println("Area: " + c.getArea());
+        System.out.println("Perimeter: " + c.getPerimeter());
+    }
+}
+</code></pre>
+<b>Output:</b>
+<pre>
+Area: 78.53981633974483
+Perimeter: 31.41592653589793
+</pre>
+
+</body>
+</html>

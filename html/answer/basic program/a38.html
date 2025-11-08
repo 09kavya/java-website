@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surface Area of Cuboid | Java Program</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Tutorial</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Tutorial</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>38. Java Program to Find Surface Area of a Cuboid</h1>
+    <p>Write a Java program to calculate the surface area of a cuboid given its length, width, and height.</p>
+
+    <h2>Program:</h2>
+    <pre>
+import java.util.Scanner;
+
+public class SurfaceAreaCuboid {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter the length of the cuboid: ");
+        double length = sc.nextDouble();
+
+        System.out.print("Enter the width of the cuboid: ");
+        double width = sc.nextDouble();
+
+        System.out.print("Enter the height of the cuboid: ");
+        double height = sc.nextDouble();
+
+        double surfaceArea = 2 * (length * width + width * height + height * length);
+
+        System.out.println("Surface area of the cuboid = " + surfaceArea);
+    }
+}
+    </pre>
+
+    <h2>Output:</h2>
+    <pre>
+Enter the length of the cuboid: 5
+Enter the width of the cuboid: 4
+Enter the height of the cuboid: 3
+Surface area of the cuboid = 94.0
+    </pre>
+  </main>
+
+</body>
+</html>

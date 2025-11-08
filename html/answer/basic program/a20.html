@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sum of First 100 Prime Numbers</title>
+<link rel="stylesheet" href="answer-style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<body>
+
+<header>
+    <nav class="navbar section-content">
+        <a href="#" class="nav-logo">
+            <i class="fa-brands fa-java"></i>
+            <h2 class="logo-text">Java Tutorial</h2>
+        </a>
+        <ul class="navmenu">
+            <li class="nav-item"><a href="index.html" class="item-link">Home</a></li>
+            <li class="nav-item"><a href="java-programs.html" class="item-link">Tutorial</a></li>
+            <li class="nav-item"><a href="about.html" class="item-link">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="answer-content">
+    <h1>Question 20:</h1>
+    <p class="question">Write a Java program to compute the sum of the first 100 prime numbers.</p>
+
+    <h2>Solution:</h2>
+    <pre class="code">
+public class SumOfPrimes {
+    public static void main(String[] args) {
+        int count = 0, num = 2, sum = 0;
+
+        while (count < 100) {
+            if (isPrime(num)) {
+                sum += num;
+                count++;
+            }
+            num++;
+        }
+
+        System.out.println("Sum of the first 100 prime numbers = " + sum);
+    }
+
+    public static boolean isPrime(int n) {
+        if (n < 2)
+            return false;
+        for (int i = 2; i <= n / 2; i++) {
+            if (n % i == 0)
+                return false;
+        }
+        return true;
+    }
+}
+    </pre>
+
+    <h2>Output:</h2>
+    <p class="output">
+        Sum of the first 100 prime numbers = 24133
+    </p>
+</main>
+
+</body>
+</html>

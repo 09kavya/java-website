@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java JDBC Programs - Advanced</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java JDBC Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java JDBC Programs - Advanced ResultSet & PreparedStatement</h1>
+
+ <h2>8. Scrollable Updatable ResultSet - insert, update, delete rows by user:</h2>
+<pre>
+import java.sql.*;
+import java.util.Scanner;
+
+public class ScrollableUpdatableExample {
+    public static void main(String[] args) {
+        String url = "jdbc:mysql://localhost:3306/testdb";
+        String username = "root";
+        String password = "your_password";
+
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            Connection conn = DriverManager.getConnection(url, username, password);
+            Statement stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
+            ResultSet rs = stmt.executeQuery("SELECT * FROM Students");
+
+            // Insert
+            System.out.print("Enter new student name to insert: ");
+            String newName = sc.nextLine();
+            System.out.print("Enter age: ");
+            int newAge = sc.nextInt();
+            rs.moveToInsertRow();
+            rs.updateString("name", newName);
+            rs.updateInt("age", newAge);
+            rs.insertRow();
+            System.out.println("Inserted successfully.");
+            sc.nextLine(); // consume newline
+
+            // Update
+            System.out.print("Enter ID to update: ");
+            int updateId = sc.nextInt();
+            sc.nextLine(); // consume newline
+            rs.beforeFirst();
+            while(rs.next()) {
+                if(rs.getInt("id") == updateId) {
+                    System.out.print("Enter new name: ");
+                    String uName = sc.nextLine();
+                    System.out.print("Enter new age: ");
+                    int uAge = sc.nextInt();
+                    rs.updateString("name", uName);
+                    rs.updateInt("age", uAge);
+                    rs.updateRow();
+                    System.out.println("Updated successfully.");
+                    break;
+                }
+            }
+            sc.nextLine(); // consume newline
+
+            // Delete
+            System.out.print("Enter ID to delete: ");
+            int deleteId = sc.nextInt();
+            rs.beforeFirst();
+            while(rs.next()) {
+                if(rs.getInt("id") == deleteId) {
+                    rs.deleteRow();
+                    System.out.println("Deleted successfully.");
+                    break;
+                }
+            }
+
+            conn.close();
+        } catch (SQLException e) {
+            System.out.println("SQL Exception: " + e.getMessage());
+        }
+    }
+}
+</pre>
+
+    <h2>Sample Output:</h2>
+<pre>
+Enter new student name to insert: Priya
+Enter age: 22
+Inserted successfully.
+Enter ID to update: 2
+Enter new name: Rahul Kumar
+Enter new age: 23
+Updated successfully.
+Enter ID to delete: 3
+Deleted successfully.
+</pre>
+
+  </main>
+
+</body>
+</html>

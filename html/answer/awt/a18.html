@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java AWT Program - TextArea and Calculator Examples</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+       font-family: 'Courier New', monospace;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java AWT Programs - TextArea and Calculator Examples</h1>
+
+    <h2>18. Calculator with GridLayout:</h2>
+<pre>
+import java.awt.*;
+import java.awt.event.*;
+
+public class CalculatorAWT {
+    public static void main(String[] args) {
+        Frame frame = new Frame("Simple Calculator");
+        frame.setSize(300, 400);
+        frame.setLayout(new BorderLayout());
+
+        TextField tf = new TextField();
+        frame.add(tf, BorderLayout.NORTH);
+
+        Panel panel = new Panel();
+        panel.setLayout(new GridLayout(4, 4, 5, 5)); // 4x4 grid with gaps
+
+        String[] buttons = {
+            "AC","()","%","/",
+            "7","8","9","X",
+            "4","5","6","-",
+            "1","2","3","+",
+            "00","0",".","="
+        };
+
+        for (String s : buttons) {
+            Button b = new Button(s);
+            panel.add(b);
+        }
+
+        frame.add(panel, BorderLayout.CENTER);
+
+        frame.setVisible(true);
+
+        frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                frame.dispose();
+            }
+        });
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
++-----------------------------------+
+|         Simple Calculator         |
+|-----------------------------------|
+| [ TextField for input/output ]    |
+|-----------------------------------|
+| AC   ()    %    /                 |
+| 7    8     9    X                 |
+| 4    5     6    -                 |
+| 1    2     3    +                 |
+| 00   0     .    =                 |
++-----------------------------------+
+
+</pre>
+
+
+
+  </main>
+
+</body>
+</html>

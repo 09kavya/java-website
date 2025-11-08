@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volume of Cylinder | Java Program</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Tutorial</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Tutorial</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>35. Java Program to Find Volume of a Cylinder</h1>
+    <p>Write a Java program to calculate the volume of a cylinder given its radius and height.</p>
+
+    <h2>Program:</h2>
+    <pre>
+import java.util.Scanner;
+
+public class VolumeOfCylinder {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter the radius of the cylinder: ");
+        double radius = sc.nextDouble();
+
+        System.out.print("Enter the height of the cylinder: ");
+        double height = sc.nextDouble();
+
+        double volume = Math.PI * radius * radius * height;
+
+        System.out.println("Volume of the cylinder = " + volume);
+    }
+}
+    </pre>
+
+    <h2>Output:</h2>
+    <pre>
+Enter the radius of the cylinder: 4
+Enter the height of the cylinder: 10
+Volume of the cylinder = 502.6548245743669
+    </pre>
+  </main>
+
+</body>
+</html>

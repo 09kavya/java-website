@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Super, Overriding & Abstract Programs (11–20)</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #fdfdfd; color: #222; padding: 25px; line-height: 1.7; }
+    h1 { text-align: center; color: #1d3557; }
+    h2 { color: #0077b6; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 40px 0; }
+  </style>
+</head>
+<body>
+
+<h1>Java Super, Overriding & Abstract Programs </h1>
+
+<!-- Program 16 -->
+<h2>16. Abstract class Shape → Circle & Triangle</h2>
+<pre><code>
+abstract class Shape {
+    abstract double calculateArea();
+    abstract double calculatePerimeter();
+}
+
+class Circle extends Shape {
+    double radius;
+    Circle(double r) { radius = r; }
+    double calculateArea() { return Math.PI * radius * radius; }
+    double calculatePerimeter() { return 2 * Math.PI * radius; }
+}
+
+class Triangle extends Shape {
+    double a, b, c;
+    Triangle(double a, double b, double c) { this.a=a; this.b=b; this.c=c; }
+    double calculateArea() {
+        double s=(a+b+c)/2; 
+        return Math.sqrt(s*(s-a)*(s-b)*(s-c));
+    }
+    double calculatePerimeter() { return a+b+c; }
+}
+
+class TestShape {
+    public static void main(String[] args) {
+        Shape c = new Circle(5);
+        Shape t = new Triangle(3,4,5);
+        System.out.println("Circle area: "+c.calculateArea());
+        System.out.println("Triangle perimeter: "+t.calculatePerimeter());
+    }
+}
+</code></pre>
+<b>Output:</b>
+<pre>
+Circle area: 78.53981633974483
+Triangle perimeter: 12.0
+</pre>
+
+
+</body>
+</html>

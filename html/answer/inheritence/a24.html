@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Abstract Class Programs 21–26</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #fdfdfd; color: #222; padding: 25px; line-height: 1.7; }
+    h1 { text-align: center; color: #1d3557; }
+    h2 { color: #0077b6; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 40px 0; }
+  </style>
+</head>
+<body>
+
+<h1>Java Abstract Class Programs </h1>
+
+<!-- Program 24 -->
+<h2>24. Abstract class Shape2D → Rectangle & Circle</h2>
+<pre><code>
+abstract class Shape2D {
+    abstract void draw();
+    abstract void resize();
+}
+
+class Rectangle extends Shape2D {
+    void draw() { System.out.println("Drawing Rectangle"); }
+    void resize() { System.out.println("Resizing Rectangle"); }
+}
+
+class Circle extends Shape2D {
+    void draw() { System.out.println("Drawing Circle"); }
+    void resize() { System.out.println("Resizing Circle"); }
+}
+
+class TestShape2D {
+    public static void main(String[] args) {
+        Shape2D r = new Rectangle();
+        Shape2D c = new Circle();
+        r.draw(); r.resize();
+        c.draw(); c.resize();
+    }
+}
+</code></pre>
+<b>Output:</b>
+<pre>
+Drawing Rectangle
+Resizing Rectangle
+Drawing Circle
+Resizing Circle
+</pre>
+
+</body>
+</html>

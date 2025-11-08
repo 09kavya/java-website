@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Applet Programs (2–5)</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #fafafa; line-height: 1.7; padding: 20px; }
+    h1 { text-align: center; color: #2d3436; }
+    h2 { color: #0b7285; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+  </style>
+</head>
+<body>
+
+<h1>Java Applet Programs </h1>
+
+
+<!-- Program 4 -->
+<h2>4. Create an applet in Java to draw a polygon</h2>
+<pre><code>
+// File: PolygonApplet.java
+import java.applet.Applet;
+import java.awt.Graphics;
+
+/*
+<applet code="PolygonApplet.class" width="300" height="200">
+</applet>
+*/
+
+public class PolygonApplet extends Applet {
+    public void paint(Graphics g) {
+        int x[] = {50, 100, 150, 100, 50};
+        int y[] = {150, 100, 150, 200, 200};
+        int n = 5;
+        g.drawPolygon(x, y, n);
+    }
+}
+</code></pre>
+
+<h3>Output:</h3>
+<pre>
+A polygon shape is drawn in the applet window.
+</pre>
+
+
+
+</body>
+</html>

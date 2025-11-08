@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swap First and Last Elements of Array</title>
+<link rel="stylesheet" href="answer-style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<body>
+
+<header>
+    <nav class="navbar section-content">
+        <a href="#" class="nav-logo">
+            <i class="fa-brands fa-java"></i>
+            <h2 class="logo-text">Java Tutorial</h2>
+        </a>
+        <ul class="navmenu">
+            <li class="nav-item"><a href="index.html" class="item-link">Home</a></li>
+            <li class="nav-item"><a href="java-programs.html" class="item-link">Tutorial</a></li>
+            <li class="nav-item"><a href="about.html" class="item-link">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="answer-content">
+    <h1>Question 21:</h1>
+    <p class="question">Write a Java program to swap the first and last elements of an array and create a new array.</p>
+
+    <h2>Solution:</h2>
+    <pre class="code">
+import java.util.Arrays;
+
+public class SwapArray {
+    public static void main(String[] args) {
+        int[] arr = {10, 20, 30, 40, 50};
+        System.out.println("Original Array: " + Arrays.toString(arr));
+
+        int[] newArr = swapFirstLast(arr);
+        System.out.println("New Array after swapping: " + Arrays.toString(newArr));
+    }
+
+    public static int[] swapFirstLast(int[] array) {
+        int[] result = Arrays.copyOf(array, array.length);
+
+        int temp = result[0];
+        result[0] = result[result.length - 1];
+        result[result.length - 1] = temp;
+
+        return result;
+    }
+}
+    </pre>
+
+    <h2>Output:</h2>
+    <p class="output">
+        Original Array: [10, 20, 30, 40, 50]<br>
+        New Array after swapping: [50, 20, 30, 40, 10]
+    </p>
+</main>
+
+</body>
+</html>

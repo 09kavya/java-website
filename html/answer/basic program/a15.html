@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Display System Time</title>
+<link rel="stylesheet" href="answer-style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<body>
+
+<header>
+    <nav class="navbar section-content">
+        <a href="#" class="nav-logo">
+            <i class="fa-brands fa-java"></i>
+            <h2 class="logo-text">Java Tutorial</h2>
+        </a>
+        <ul class="navmenu">
+            <li class="nav-item"><a href="index.html" class="item-link">Home</a></li>
+            <li class="nav-item"><a href="java-programs.html" class="item-link">Tutorial</a></li>
+            <li class="nav-item"><a href="about.html" class="item-link">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="answer-content">
+    <h1>Question 15:</h1>
+    <p class="question">Write a Java program to display the system time.</p>
+
+    <h2>Solution:</h2>
+    <pre class="code">
+import java.time.LocalTime;
+
+public class DisplaySystemTime {
+    public static void main(String[] args) {
+        LocalTime time = LocalTime.now();
+        System.out.println("Current system time: " + time);
+    }
+}
+    </pre>
+
+    <h2>Output:</h2>
+    <p class="output">
+        Current system time: 16:45:30.123456789
+    </p>
+</main>
+
+</body>
+</html>

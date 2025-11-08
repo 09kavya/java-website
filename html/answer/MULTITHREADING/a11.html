@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Multithreading Programs 11-13</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Multithreading Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Multithreading Programs </h1>
+
+    <h2>11. Multiple threads example with synchronized keyword</h2>
+<pre>
+class SyncExample {
+    private int count = 0;
+
+    public synchronized void increment() {
+        count++;
+        System.out.println(Thread.currentThread().getName()+" count: "+count);
+    }
+}
+
+public class SynchronizedThread {
+    public static void main(String[] args){
+        SyncExample obj = new SyncExample();
+
+        Thread t1 = new Thread(() -> { for(int i=0;i&lt;5;i++) obj.increment(); }, "Thread-1");
+        Thread t2 = new Thread(() -> { for(int i=0;i&lt;5;i++) obj.increment(); }, "Thread-2");
+
+        t1.start(); t2.start();
+    }
+}
+</pre>
+    <h2>Output (order may vary but synchronized ensures proper increment):</h2>
+<pre>
+Thread-1 count: 1
+Thread-1 count: 2
+Thread-1 count: 3
+Thread-1 count: 4
+Thread-1 count: 5
+Thread-2 count: 6
+Thread-2 count: 7
+Thread-2 count: 8
+Thread-2 count: 9
+Thread-2 count: 10
+</pre>
+
+  </main>
+
+</body>
+</html>

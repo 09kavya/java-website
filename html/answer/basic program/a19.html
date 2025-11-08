@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seconds to Hour, Minute, Second</title>
+<link rel="stylesheet" href="answer-style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<body>
+
+<header>
+    <nav class="navbar section-content">
+        <a href="#" class="nav-logo">
+            <i class="fa-brands fa-java"></i>
+            <h2 class="logo-text">Java Tutorial</h2>
+        </a>
+        <ul class="navmenu">
+            <li class="nav-item"><a href="index.html" class="item-link">Home</a></li>
+            <li class="nav-item"><a href="java-programs.html" class="item-link">Tutorial</a></li>
+            <li class="nav-item"><a href="about.html" class="item-link">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="answer-content">
+    <h1>Question 19:</h1>
+    <p class="question">Write a Java program to convert seconds to hour, minute and seconds.</p>
+
+    <h2>Solution:</h2>
+    <pre class="code">
+public class SecondsConverter {
+    public static void main(String[] args) {
+        int totalSeconds = 3672; // example seconds
+        int hours = totalSeconds / 3600;
+        int minutes = (totalSeconds % 3600) / 60;
+        int seconds = totalSeconds % 60;
+
+        System.out.println(totalSeconds + " seconds = " 
+            + hours + " hour(s) " + minutes + " minute(s) " + seconds + " second(s)");
+    }
+}
+    </pre>
+
+    <h2>Output:</h2>
+    <p class="output">
+        3672 seconds = 1 hour(s) 1 minute(s) 12 second(s)
+    </p>
+</main>
+
+</body>
+</html>

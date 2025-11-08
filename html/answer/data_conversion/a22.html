@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boolean to String | Java Program</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Convert boolean to String in Java</h1>
+
+    <h2>Program:</h2>
+<pre>
+public class BooleanToString {
+    public static void main(String[] args) {
+        boolean b1 = true;
+        boolean b2 = false;
+
+        // Method 1: Using String.valueOf()
+        String str1 = String.valueOf(b1);
+        String str2 = String.valueOf(b2);
+
+        // Method 2: Using Boolean.toString()
+        String str3 = Boolean.toString(b1);
+
+        System.out.println("Boolean: " + b1 + " → String: " + str1);
+        System.out.println("Boolean: " + b2 + " → String: " + str2);
+        System.out.println("Boolean: " + b1 + " → String (using Boolean.toString): " + str3);
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+Boolean: true → String: true
+Boolean: false → String: false
+Boolean: true → String (using Boolean.toString): true
+</pre>
+
+  </main>
+
+</body>
+</html>

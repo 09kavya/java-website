@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Inheritance Programs (1–10)</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #fafafa; color: #222; padding: 25px; line-height: 1.7; }
+    h1 { text-align: center; color: #1d3557; }
+    h2 { color: #0077b6; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 40px 0; }
+  </style>
+</head>
+<body>
+
+<h1>Java Inheritance Programs </h1>
+
+<!-- Program 10 -->
+<h2>10. Employee Hierarchy (Manager, Developer, Programmer)</h2>
+<pre><code>
+// File: Company.java
+class Employee {
+    String name, address, jobTitle;
+    double salary;
+
+    Employee(String name, String address, String jobTitle, double salary) {
+        this.name = name;
+        this.address = address;
+        this.jobTitle = jobTitle;
+        this.salary = salary;
+    }
+
+    double calculateBonus() {
+        return salary * 0.1;
+    }
+
+    void performanceReport() {
+        System.out.println(jobTitle + " " + name + " performance: Good");
+    }
+}
+
+class Manager extends Employee {
+    Manager(String name, String address, double salary) {
+        super(name, address, "Manager", salary);
+    }
+
+    void manageProjects() {
+        System.out.println("Managing company projects...");
+    }
+}
+
+class Developer extends Employee {
+    Developer(String name, String address, double salary) {
+        super(name, address, "Developer", salary);
+    }
+
+    void manageProjects() {
+        System.out.println("Developing applications...");
+    }
+}
+
+class Programmer extends Employee {
+    Programmer(String name, String address, double salary) {
+        super(name, address, "Programmer", salary);
+    }
+
+    void manageProjects() {
+        System.out.println("Writing and debugging code...");
+    }
+
+    public static void main(String[] args) {
+        Manager m = new Manager("Riya", "Delhi", 80000);
+        Developer d = new Developer("Kavya", "Dehradun", 70000);
+        Programmer p = new Programmer("Arjun", "Mumbai", 60000);
+
+        m.performanceReport(); m.manageProjects();
+        d.performanceReport(); d.manageProjects();
+        p.performanceReport(); p.manageProjects();
+    }
+}
+</code></pre>
+<b>Output:</b>
+<pre>
+Manager Riya performance: Good
+Managing company projects...
+Developer Kavya performance: Good
+Developing applications...
+Programmer Arjun performance: Good
+Writing and debugging code...
+</pre>
+
+</body>
+</html>

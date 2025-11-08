@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compute n + nn + nnn</title>
+<link rel="stylesheet" href="answer-style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<body>
+
+<header>
+    <nav class="navbar section-content">
+        <a href="#" class="nav-logo">
+            <i class="fa-brands fa-java"></i>
+            <h2 class="logo-text">Java Tutorial</h2>
+        </a>
+        <ul class="navmenu">
+            <li class="nav-item"><a href="index.html" class="item-link">Home</a></li>
+            <li class="nav-item"><a href="java-programs.html" class="item-link">Tutorial</a></li>
+            <li class="nav-item"><a href="about.html" class="item-link">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="answer-content">
+    <h1>Question 14:</h1>
+    <p class="question">Write a Java program that accepts an integer (n) and computes the value of n + nn + nnn.</p>
+
+    <h2>Solution:</h2>
+    <pre class="code">
+import java.util.Scanner;
+
+public class ComputeNNN {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a number: ");
+        int n = sc.nextInt();
+
+        int nn = Integer.parseInt(n + "" + n);
+        int nnn = Integer.parseInt(n + "" + n + n);
+
+        int sum = n + nn + nnn;
+        System.out.println("Result of n + nn + nnn is: " + sum);
+    }
+}
+    </pre>
+
+    <h2>Output:</h2>
+    <p class="output">
+        Enter a number: 5 <br>
+        Result of n + nn + nnn is: 5 + 55 + 555 = 615
+    </p>
+</main>
+
+</body>
+</html>

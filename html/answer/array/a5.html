@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Matrix Programs</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Matrix Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Matrix Programs</h1>
+<h2>5. Check if two matrices are equal:</h2>
+<pre>
+public class MatrixEqual {
+    public static void main(String[] args) {
+        int[][] a = {{1,2},{3,4}};
+        int[][] b = {{1,2},{3,4}};
+        boolean equal = true;
+
+        for(int i=0;i&lt;2;i++){
+            for(int j=0;j&lt;2;j++){
+                if(a[i][j]!=b[i][j]){
+                    equal=false;
+                    break;
+                }
+            }
+        }
+
+        if(equal)
+            System.out.println("Matrices are equal.");
+        else
+            System.out.println("Matrices are not equal.");
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+Matrices are equal.
+</pre>
+
+  </main>
+
+</body>
+</html>

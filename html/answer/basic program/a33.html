@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Area of Prism | Java Program</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Tutorial</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Tutorial</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>33. Java Program to Find Surface Area of a Prism</h1>
+    <p>Write a Java program to calculate the surface area of a prism given its base area and height.</p>
+
+    <h2>Program:</h2>
+    <pre>
+import java.util.Scanner;
+
+public class AreaOfPrism {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter the base area of the prism: ");
+        double baseArea = sc.nextDouble();
+
+        System.out.print("Enter the perimeter of base: ");
+        double perimeter = sc.nextDouble();
+
+        System.out.print("Enter the height of the prism: ");
+        double height = sc.nextDouble();
+
+        double surfaceArea = 2 * baseArea + perimeter * height;
+
+        System.out.println("Surface area of the prism = " + surfaceArea);
+    }
+}
+    </pre>
+
+    <h2>Output:</h2>
+    <pre>
+Enter the base area of the prism: 20
+Enter the perimeter of base: 18
+Enter the height of the prism: 10
+Surface area of the prism = 380.0
+    </pre>
+  </main>
+
+</body>
+</html>

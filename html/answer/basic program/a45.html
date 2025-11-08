@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electricity Bill | Java Program</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Tutorial</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Tutorial</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>45. Java Program to Calculate Electricity Bill</h1>
+    <p>Write a Java program to calculate electricity bill based on units consumed.</p>
+
+    <h2>Program:</h2>
+    <pre>
+import java.util.Scanner;
+
+public class ElectricityBill {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter units consumed: ");
+        double units = sc.nextDouble();
+        double bill;
+
+        if(units <= 100) {
+            bill = units * 5;
+        } else if(units <= 200) {
+            bill = 100 * 5 + (units - 100) * 7;
+        } else {
+            bill = 100 * 5 + 100 * 7 + (units - 200) * 10;
+        }
+
+        System.out.println("Electricity Bill = ₹" + bill);
+    }
+}
+    </pre>
+
+    <h2>Output:</h2>
+    <pre>
+Enter units consumed: 250
+Electricity Bill = ₹1850.0
+    </pre>
+  </main>
+
+</body>
+</html>

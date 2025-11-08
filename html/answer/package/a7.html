@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Package Programs (6–10)</title>
+  <style>
+    body {font-family: 'Segoe UI', sans-serif; line-height: 1.7; padding: 20px; background: #f9f9f9;}
+    pre {background: #f4f4f4; padding: 12px 20px; border-radius: 8px; overflow-x: auto;}
+    h2 {color: #0b7285;}
+    h1 {text-align: center; color: #343a40;}
+  </style>
+</head>
+<body>
+
+  <h1>Java Package Programs</h1>
+
+
+  <!-- Program 7 -->
+  <h2>7. Employee Payroll Processing using Packages</h2>
+  <pre>
+// File: employee/Emp.java
+package employee;
+
+public class Emp {
+    public String name;
+    public int empid;
+    public String category;
+    public double bpay, hra, da, allowance, pf, grosspay, incometax, npay;
+
+    public void getData(String n, int id, String cat, double bp) {
+        name = n; empid = id; category = cat; bpay = bp;
+    }
+
+    public void calculate() {
+        hra = 0.2 * bpay;
+        da = 0.1 * bpay;
+        allowance = 0.05 * bpay;
+        pf = 0.12 * bpay;
+        grosspay = bpay + hra + da + allowance;
+        incometax = 0.1 * grosspay;
+        npay = grosspay - (pf + incometax);
+    }
+
+    public void display() {
+        System.out.println("Employee ID: " + empid);
+        System.out.println("Name: " + name);
+        System.out.println("Category: " + category);
+        System.out.println("Basic Pay: " + bpay);
+        System.out.println("Gross Pay: " + grosspay);
+        System.out.println("Net Pay: " + npay);
+    }
+}
+
+// File: Emppay.java
+import employee.Emp;
+
+public class Emppay {
+    public static void main(String[] args) {
+        Emp e = new Emp();
+        e.getData("Kavya", 101, "Developer", 40000);
+        e.calculate();
+        e.display();
+    }
+}
+  </pre>
+
+  <h3>Output:</h3>
+  <pre>
+Employee ID: 101
+Name: Kavya
+Category: Developer
+Basic Pay: 40000.0
+Gross Pay: 46000.0
+Net Pay: 40880.0
+  </pre>
+
+  
+
+</body>
+</html>

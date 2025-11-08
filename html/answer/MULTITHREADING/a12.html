@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Multithreading Programs 11-13</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Multithreading Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Multithreading Programs </h1>
+    
+    <h2>12. Multiple threads example with wait, notify, notifyAll, sleep</h2>
+<pre>
+class WaitNotifyExample {
+    public synchronized void doWaitNotify() throws InterruptedException {
+        System.out.println(Thread.currentThread().getName()+" is waiting...");
+        wait(); // waits until notified
+        System.out.println(Thread.currentThread().getName()+" resumed after notify");
+    }
+
+    public synchronized void doNotify() {
+        System.out.println(Thread.currentThread().getName()+" is notifying...");
+        notifyAll(); // wakes up all waiting threads
+    }
+}
+
+public class WaitNotifyDemo {
+    public static void main(String[] args) throws InterruptedException {
+        WaitNotifyExample obj = new WaitNotifyExample();
+
+        Thread t1 = new Thread(() -> { try { obj.doWaitNotify(); } catch(Exception e){} }, "Thread-1");
+        Thread t2 = new Thread(() -> { try { obj.doWaitNotify(); } catch(Exception e){} }, "Thread-2");
+
+        t1.start(); t2.start();
+
+        Thread.sleep(1000); // give time for threads to wait
+        Thread t3 = new Thread(() -> obj.doNotify(), "Notifier");
+        t3.start();
+    }
+}
+</pre>
+    <h2>Output (order may vary):</h2>
+<pre>
+Thread-1 is waiting...
+Thread-2 is waiting...
+Notifier is notifying...
+Thread-1 resumed after notify
+Thread-2 resumed after notify
+</pre>
+
+  </main>
+
+</body>
+</html>

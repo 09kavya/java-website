@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Applet Programs (2–5)</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #fafafa; line-height: 1.7; padding: 20px; }
+    h1 { text-align: center; color: #2d3436; }
+    h2 { color: #0b7285; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+  </style>
+</head>
+<body>
+
+<h1>Java Applet Programs </h1>
+
+
+<!-- Program 5 -->
+<h2>5. Create an applet in Java to draw a rectangle</h2>
+<pre><code>
+// File: RectangleApplet.java
+import java.applet.Applet;
+import java.awt.Graphics;
+
+/*
+<applet code="RectangleApplet.class" width="300" height="200">
+</applet>
+*/
+
+public class RectangleApplet extends Applet {
+    public void paint(Graphics g) {
+        g.drawRect(80, 60, 120, 80);  // x, y, width, height
+    }
+}
+</code></pre>
+
+<h3>Output:</h3>
+<pre>
+A rectangle is drawn in the applet window.
+</pre>
+
+</body>
+</html>

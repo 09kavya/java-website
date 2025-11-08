@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Program - SQL Query Execution with Exception</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Program to Execute SQL Queries (Insert, Delete, Update) and Throw Exception if Not Successful</h1>
+
+    <h2>Program:</h2>
+<pre>
+import java.sql.*;
+
+class SQLExecutionException extends Exception {
+    public SQLExecutionException(String message) {
+        super(message);
+    }
+}
+
+public class SQLQueryExecutor {
+
+    public static void executeQuery(String sql, Connection conn) throws SQLExecutionException {
+        try (Statement stmt = conn.createStatement()) {
+            int rowsAffected = stmt.executeUpdate(sql);
+            if (rowsAffected == 0) {
+                throw new SQLExecutionException("SQL operation did not affect any rows: " + sql);
+            } else {
+                System.out.println("SQL executed successfully. Rows affected: " + rowsAffected);
+            }
+        } catch (SQLException e) {
+            throw new SQLExecutionException("SQL execution failed: " + e.getMessage());
+        }
+    }
+
+    public static void main(String[] args) {
+        String url = "jdbc:mysql://localhost:3306/testdb"; // Replace with your DB URL
+        String user = "root"; // DB username
+        String password = "password"; // DB password
+
+        try (Connection conn = DriverManager.getConnection(url, user, password)) {
+
+            // Example SQL queries
+            String insertQuery = "INSERT INTO students (id, name) VALUES (1, 'John')";
+            String updateQuery = "UPDATE students SET name='Johnny' WHERE id=1";
+            String deleteQuery = "DELETE FROM students WHERE id=1";
+
+            try {
+                executeQuery(insertQuery, conn);
+                executeQuery(updateQuery, conn);
+                executeQuery(deleteQuery, conn);
+            } catch (SQLExecutionException e) {
+                System.out.println("Exception caught: " + e.getMessage());
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Database connection failed: " + e.getMessage());
+        }
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+Case 1: Queries executed successfully:
+SQL executed successfully. Rows affected: 1
+SQL executed successfully. Rows affected: 1
+SQL executed successfully. Rows affected: 1
+
+Case 2: Query fails or affects 0 rows:
+Exception caught: SQL operation did not affect any rows: INSERT INTO students (id, name) VALUES (1, 'John')
+</pre>
+
+    <p><strong>Explanation:</strong></p>
+    <ul>
+      <li>The <code>executeQuery</code> method executes a given SQL query using JDBC.</li>
+      <li>If the query does not affect any rows, it throws a custom <code>SQLExecutionException</code>.</li>
+      <li>The <code>try-catch</code> block in <code>main</code> handles exceptions for each query.</li>
+      <li>Database connection is managed using try-with-resources to automatically close it.</li>
+    </ul>
+  </main>
+
+</body>
+</html>

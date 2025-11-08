@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Inheritance Programs (1–10)</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #fafafa; color: #222; padding: 25px; line-height: 1.7; }
+    h1 { text-align: center; color: #1d3557; }
+    h2 { color: #0077b6; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 40px 0; }
+  </style>
+</head>
+<body>
+
+<h1>Java Inheritance Programs </h1>
+
+
+
+<!-- Program 5 -->
+<h2>5. BankAccount → SavingsAccount (Override withdraw rule)</h2>
+<pre><code>
+// File: BankAccount.java
+class BankAccount {
+    double balance = 500;
+
+    void deposit(double amount) {
+        balance += amount;
+    }
+
+    void withdraw(double amount) {
+        balance -= amount;
+    }
+}
+
+class SavingsAccount extends BankAccount {
+    void withdraw(double amount) {
+        if (balance - amount < 100) {
+            System.out.println("Withdrawal denied! Minimum balance required: 100");
+        } else {
+            balance -= amount;
+            System.out.println("Withdraw successful! Remaining balance: " + balance);
+        }
+    }
+
+    public static void main(String[] args) {
+        SavingsAccount sa = new SavingsAccount();
+        sa.withdraw(450);
+        sa.withdraw(200);
+    }
+}
+</code></pre>
+<b>Output:</b>
+<pre>
+Withdraw successful! Remaining balance: 50.0
+Withdrawal denied! Minimum balance required: 100
+</pre>
+
+
+</body>
+</html>

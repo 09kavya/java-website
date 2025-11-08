@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Program - Check All Vowels</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Method to Check if All Characters in a String are Vowels</h1>
+
+    <h2>Program:</h2>
+<pre>
+import java.util.Scanner;
+
+public class AllVowelsChecker {
+
+    public static boolean areAllVowels(String str) {
+        str = str.toLowerCase();
+        for (int i = 0; i &lt; str.length(); i++) {
+            char c = str.charAt(i);
+            if (c != 'a' &amp;&amp; c != 'e' &amp;&amp; c != 'i' &amp;&amp; c != 'o' &amp;&amp; c != 'u') {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a string: ");
+        String input = sc.nextLine();
+        sc.close();
+
+        boolean result = areAllVowels(input);
+        if(result) {
+            System.out.println("All characters are vowels.");
+        } else {
+            System.out.println("Not all characters are vowels.");
+        }
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+Enter a string: aeio
+All characters are vowels.
+
+Enter a string: hello
+Not all characters are vowels.
+</pre>
+
+<p><strong>Explanation:</strong></p>
+<ul>
+  <li>The method <code>areAllVowels</code> converts the string to lowercase for uniform comparison.</li>
+  <li>It iterates through each character and checks if it is a vowel (a, e, i, o, u).</li>
+  <li>If any character is not a vowel, the method returns <code>false</code>, otherwise <code>true</code>.</li>
+  <li>The <code>main</code> method reads input from the user and displays the result.</li>
+</ul>
+
+  </main>
+
+</body>
+</html>

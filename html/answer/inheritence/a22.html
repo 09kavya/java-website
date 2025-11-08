@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Abstract Class Programs 21–26</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #fdfdfd; color: #222; padding: 25px; line-height: 1.7; }
+    h1 { text-align: center; color: #1d3557; }
+    h2 { color: #0077b6; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 40px 0; }
+  </style>
+</head>
+<body>
+
+<h1>Java Abstract Class Programs  </h1>
+
+<!-- Program 22 -->
+<h2>22. Abstract class Person → Athlete & LazyPerson</h2>
+<pre><code>
+abstract class Person {
+    abstract void eat();
+    abstract void exercise();
+}
+
+class Athlete extends Person {
+    void eat() { System.out.println("Athlete eats healthy food"); }
+    void exercise() { System.out.println("Athlete trains daily"); }
+}
+
+class LazyPerson extends Person {
+    void eat() { System.out.println("LazyPerson eats junk food"); }
+    void exercise() { System.out.println("LazyPerson skips exercise"); }
+}
+
+class TestPerson {
+    public static void main(String[] args) {
+        Person a = new Athlete();
+        Person l = new LazyPerson();
+        a.eat(); a.exercise();
+        l.eat(); l.exercise();
+    }
+}
+</code></pre>
+<b>Output:</b>
+<pre>
+Athlete eats healthy food
+Athlete trains daily
+LazyPerson eats junk food
+LazyPerson skips exercise
+</pre>
+
+<hr>
+
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+body {
+    background-color: #142025; /* dark navy background */
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navbar style */
+.navbar {
+    background-color: #142025;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    color: #bfd5d6;
+    text-decoration: none;
+    font-size: 1.4rem;
+    font-weight: 600;
+    gap: 10px;
+}
+
+.navmenu {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.navmenu a {
+    text-decoration: none;
+    color: #ccd6f6;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.navmenu a:hover {
+    color: #bfd5d6;
+}
+
+/* Main heading */
+h1 {
+    text-align: center;
+    color: #bfd5d6;
+    margin: 40px 0 20px;
+    font-size: 2.2rem;
+}
+
+/* Tutorial links */
+.tutorial {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 0 20px 50px;
+}
+
+.tutorial a {
+    text-decoration: none;
+    color: #ccd6f6;
+    background-color: transparent;
+    width: 90%;
+    max-width: 700px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(100, 255, 218, 0.1);
+    font-size: 1rem;
+    letter-spacing: 0.4px;
+}
+
+/* Hover effect — blue glow box */
+.tutorial a:hover {
+    background-color: rgba(100, 255, 218, 0.08);
+    color: #bfd5d6;
+    box-shadow: 0 0 15px rgba(100, 255, 218, 0.3);
+    transform: translateY(-2px);
+}

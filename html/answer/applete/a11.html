@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Applet Programs (11–14)</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #f9fafb; line-height: 1.7; padding: 20px; }
+    h1 { text-align: center; color: #1d3557; }
+    h2 { color: #0077b6; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+  </style>
+</head>
+<body>
+
+<h1>Java Applet Programs </h1>
+
+<!-- Program 11 -->
+<h2>11. Create an applet in Java to change the background color</h2>
+<pre><code>
+// File: BackgroundColorApplet.java
+import java.applet.Applet;
+import java.awt.Color;
+import java.awt.Graphics;
+
+/*
+<applet code="BackgroundColorApplet.class" width="300" height="200">
+</applet>
+*/
+
+public class BackgroundColorApplet extends Applet {
+    public void init() {
+        setBackground(Color.cyan);  // Set background color
+    }
+
+    public void paint(Graphics g) {
+        g.setColor(Color.black);
+        g.drawString("Background color changed to Cyan!", 50, 100);
+    }
+}
+</code></pre>
+
+<h3>Output:</h3>
+<pre>
+The applet window background changes to cyan and displays text.
+</pre>
+
+</body>
+</html>

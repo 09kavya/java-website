@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insert Element in Array | Java Program</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+  <style>
+    pre {
+      line-height: 1.8;
+      background-color: #f8f8f8;
+      padding: 15px 15px 15px 30px; 
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    main h1, main h2, main p {
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <a href="#" class="nav-logo">
+      <i class="fa-brands fa-java"></i>
+      <h2 class="logo-text">Java Tutorial</h2>
+    </a>
+    <ul class="navmenu">
+      <li><a href="index.html" class="item-link">Home</a></li>
+      <li><a href="java-programs.html" class="item-link">Tutorial</a></li>
+      <li><a href="about.html" class="item-link">About</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h1>87. Write a Java program to insert an element (specific position) into an array</h1>
+  <p>This program inserts a new element into a specific position in an integer array.</p>
+
+  <h2>Program:</h2>
+  <pre>
+import java.util.Arrays;
+
+public class InsertArray {
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 4, 5, 6};
+        int insertElement = 3;
+        int position = 2; // insert at index 2
+
+        int[] newArr = new int[arr.length + 1];
+
+        for (int i = 0, j = 0; i < newArr.length; i++) {
+            if (i == position) {
+                newArr[i] = insertElement;
+            } else {
+                newArr[i] = arr[j++];
+            }
+        }
+
+        System.out.println("Array after insertion: " + Arrays.toString(newArr));
+    }
+}
+  </pre>
+
+  <h2>Output:</h2>
+  <pre>
+Array after insertion: [1, 2, 3, 4, 5, 6]
+  </pre>
+</main>
+
+</body>
+</html>

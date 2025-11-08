@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concatenate Strings | Java Program</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Tutorial</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Tutorial</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>69. Write a Java program to concatenate two strings</h1>
+    <p>This program reads two strings from the user and concatenates them.</p>
+
+    <h2>Program:</h2>
+    <pre>
+import java.util.Scanner;
+
+public class ConcatenateStrings {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+        System.out.print("Enter first string: ");
+        String str1 = sc.nextLine();
+        
+        System.out.print("Enter second string: ");
+        String str2 = sc.nextLine();
+        
+        String result = str1 + str2;
+        
+        System.out.println("Concatenated String: " + result);
+    }
+}
+    </pre>
+
+    <h2>Output (Example):</h2>
+    <pre>
+Enter first string: Hello
+Enter second string: World
+Concatenated String: HelloWorld
+    </pre>
+  </main>
+
+</body>
+</html>

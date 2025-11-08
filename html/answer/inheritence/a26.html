@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Abstract Class Programs 21–26</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #fdfdfd; color: #222; padding: 25px; line-height: 1.7; }
+    h1 { text-align: center; color: #1d3557; }
+    h2 { color: #0077b6; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 40px 0; }
+  </style>
+</head>
+<body>
+
+<h1>Java Abstract Class Programs </h1>
+
+
+<!-- Program 26 -->
+<h2>26. Abstract class GeometricShape → Triangle & Square</h2>
+<pre><code>
+abstract class GeometricShape {
+    abstract double area();
+    abstract double perimeter();
+}
+
+class Triangle extends GeometricShape {
+    double a, b, c;
+    Triangle(double a, double b, double c){ this.a=a; this.b=b; this.c=c; }
+    double area() {
+        double s=(a+b+c)/2;
+        return Math.sqrt(s*(s-a)*(s-b)*(s-c));
+    }
+    double perimeter() { return a+b+c; }
+}
+
+class Square extends GeometricShape {
+    double side;
+    Square(double s){ side=s; }
+    double area() { return side*side; }
+    double perimeter() { return 4*side; }
+}
+
+class TestGeometricShape {
+    public static void main(String[] args) {
+        GeometricShape t = new Triangle(3,4,5);
+        GeometricShape s = new Square(4);
+        System.out.println("Triangle area: "+t.area());
+        System.out.println("Triangle perimeter: "+t.perimeter());
+        System.out.println("Square area: "+s.area());
+        System.out.println("Square perimeter: "+s.perimeter());
+    }
+}
+</code></pre>
+<b>Output:</b>
+<pre>
+Triangle area: 6.0
+Triangle perimeter: 12.0
+Square area: 16.0
+Square perimeter: 16.0
+</pre>
+
+</body>
+</html>

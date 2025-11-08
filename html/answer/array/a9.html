@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Matrix Programs 6-10</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Matrix Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Matrix Programs </h1>
+
+ <h2>9. Sum of each row and column of a matrix:</h2>
+<pre>
+public class RowColumnSum {
+    public static void main(String[] args) {
+        int[][] matrix = {{1,2},{3,4}};
+        // Row sum
+        for(int i=0;i&lt;2;i++){
+            int rowSum=0;
+            for(int j=0;j&lt;2;j++){
+                rowSum += matrix[i][j];
+            }
+            System.out.println("Sum of row "+i+": "+rowSum);
+        }
+        // Column sum
+        for(int j=0;j&lt;2;j++){
+            int colSum=0;
+            for(int i=0;i&lt;2;i++){
+                colSum += matrix[i][j];
+            }
+            System.out.println("Sum of column "+j+": "+colSum);
+        }
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+Sum of row 0: 3
+Sum of row 1: 7
+Sum of column 0: 4
+Sum of column 1: 6
+</pre>
+
+
+  </main>
+
+</body>
+</html>

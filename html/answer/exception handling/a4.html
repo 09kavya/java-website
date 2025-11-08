@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Program - Exception for Positive Numbers from File</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Program that Reads Numbers from a File and Throws Exception if Any Number is Positive</h1>
+
+    <h2>Program:</h2>
+<pre>
+import java.io.*;
+import java.util.*;
+
+class PositiveNumberException extends Exception {
+    public PositiveNumberException(String message) {
+        super(message);
+    }
+}
+
+public class FileNumberChecker {
+
+    public static void checkNumbers(String fileName) throws FileNotFoundException, PositiveNumberException {
+        File file = new File(fileName);
+        if (!file.exists()) {
+            throw new FileNotFoundException("File not found: " + fileName);
+        }
+
+        Scanner sc = new Scanner(file);
+        while (sc.hasNextInt()) {
+            int num = sc.nextInt();
+            if (num > 0) {
+                throw new PositiveNumberException("Positive number found: " + num);
+            }
+            System.out.println("Number: " + num);
+        }
+        sc.close();
+    }
+
+    public static void main(String[] args) {
+        String fileName = "numbers.txt"; // Replace with your file name
+
+        try {
+            checkNumbers(fileName);
+        } catch (FileNotFoundException e) {
+            System.out.println("Exception caught: " + e.getMessage());
+        } catch (PositiveNumberException e) {
+            System.out.println("Exception caught: " + e.getMessage());
+        }
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+If "numbers.txt" contains:
+-3 -7 0 -10
+Output:
+Number: -3
+Number: -7
+Number: 0
+Number: -10
+
+If "numbers.txt" contains:
+-3 5 -7
+Output:
+Number: -3
+Exception caught: Positive number found: 5
+</pre>
+
+    <p><strong>Explanation:</strong></p>
+    <ul>
+      <li>The <code>checkNumbers</code> method reads numbers from a file.</li>
+      <li>If a positive number is found, it throws a custom <code>PositiveNumberException</code>.</li>
+      <li>The <code>try-catch</code> block in <code>main</code> handles both file-not-found and positive-number exceptions.</li>
+    </ul>
+  </main>
+
+</body>
+</html>

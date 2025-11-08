@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Multithreading Programs 6-10</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Multithreading Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Multithreading Programs </h1>
+
+    <h2>6. Concurrent web crawler (simple simulation using threads)</h2>
+<pre>
+public class WebCrawlerThread extends Thread {
+    private String site;
+    public WebCrawlerThread(String site){ this.site = site; }
+    public void run(){
+        System.out.println("Crawling: " + site);
+        try { Thread.sleep(1000); } catch(Exception e){}
+        System.out.println("Finished crawling: " + site);
+    }
+    public static void main(String[] args){
+        String[] sites = {"site1.com","site2.com","site3.com"};
+        for(String s : sites){
+            new WebCrawlerThread(s).start();
+        }
+    }
+}
+</pre>
+    <h2>Output (order may vary):</h2>
+<pre>
+Crawling: site1.com
+Crawling: site2.com
+Crawling: site3.com
+Finished crawling: site1.com
+Finished crawling: site2.com
+Finished crawling: site3.com
+</pre>
+
+  </main>
+
+</body>
+</html>

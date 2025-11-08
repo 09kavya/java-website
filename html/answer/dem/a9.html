@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Program - Switch Between Frames</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Program to Create and Switch between Frames using Buttons</h1>
+
+    <h2>Program:</h2>
+<pre>
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class SwitchFramesExample {
+    public static void main(String[] args) {
+        JFrame frame1 = new JFrame("Frame 1");
+        frame1.setSize(300, 200);
+        frame1.setLayout(new FlowLayout());
+        frame1.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        JButton button1 = new JButton("Go to Frame 2");
+        frame1.add(button1);
+
+        JFrame frame2 = new JFrame("Frame 2");
+        frame2.setSize(300, 200);
+        frame2.setLayout(new FlowLayout());
+        frame2.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        JButton button2 = new JButton("Back to Frame 1");
+        frame2.add(button2);
+
+        button1.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                frame1.setVisible(false);
+                frame2.setVisible(true);
+            }
+        });
+
+        button2.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                frame2.setVisible(false);
+                frame1.setVisible(true);
+            }
+        });
+
+        frame1.setVisible(true);
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+- A window "Frame 1" opens with a button "Go to Frame 2".
+- When you click the button, "Frame 1" hides and "Frame 2" opens with a button "Back to Frame 1".
+- Clicking "Back to Frame 1" hides Frame 2 and shows Frame 1 again.
+</pre>
+  </main>
+
+</body>
+</html>

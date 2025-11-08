@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Multithreading Programs 1-5</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Multithreading Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Multithreading Programs </h1>
+
+    <h2>5. Sum of all prime numbers up to a given limit using multiple threads</h2>
+<pre>
+public class PrimeSumThread {
+    static int limit = 10;
+    static int sum = 0;
+
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = new Thread(() -> {
+            for(int i=2;i&lt;=limit;i++){
+                boolean prime = true;
+                for(int j=2;j&lt;i;j++){
+                    if(i%j==0){ prime=false; break; }
+                }
+                if(prime) sum += i;
+            }
+        });
+        t.start();
+        t.join();
+
+        System.out.println("Sum of primes up to "+limit+": "+sum);
+    }
+}
+</pre>
+    <h2>Output:</h2>
+<pre>
+Sum of primes up to 10: 17
+</pre>
+
+  </main>
+
+</body>
+</html>

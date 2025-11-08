@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Applet Programs (11–14)</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #f9fafb; line-height: 1.7; padding: 20px; }
+    h1 { text-align: center; color: #1d3557; }
+    h2 { color: #0077b6; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+  </style>
+</head>
+<body>
+
+<h1>Java Applet Programs </h1>
+
+
+<!-- Program 13 -->
+<h2>13. Create an applet in Java to set font</h2>
+<pre><code>
+// File: FontApplet.java
+import java.applet.Applet;
+import java.awt.*;
+
+/*
+<applet code="FontApplet.class" width="400" height="200">
+</applet>
+*/
+
+public class FontApplet extends Applet {
+    public void paint(Graphics g) {
+        Font f = new Font("Serif", Font.BOLD | Font.ITALIC, 24);
+        g.setFont(f);
+        g.drawString("Hello, Kavya!", 100, 100);
+    }
+}
+</code></pre>
+
+<h3>Output:</h3>
+<pre>
+Displays “Hello, Kavya!” using bold and italic Serif font.
+</pre>
+
+</body>
+</html>

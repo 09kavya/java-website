@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Program - Database Connection Exception</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Program to Connect to Database and Throw Exception if Connection Fails</h1>
+
+    <h2>Program:</h2>
+<pre>
+import java.sql.*;
+
+class DatabaseConnectionException extends Exception {
+    public DatabaseConnectionException(String message) {
+        super(message);
+    }
+}
+
+public class DatabaseConnector {
+
+    public static void connectToDatabase() throws DatabaseConnectionException {
+        String url = "jdbc:mysql://localhost:3306/testdb"; // Replace with your DB URL
+        String user = "root"; // DB username
+        String password = "password"; // DB password
+
+        try {
+            Connection conn = DriverManager.getConnection(url, user, password);
+            System.out.println("Database connection successful!");
+            conn.close();
+        } catch (SQLException e) {
+            throw new DatabaseConnectionException("Failed to connect to database: " + e.getMessage());
+        }
+    }
+
+    public static void main(String[] args) {
+        try {
+            connectToDatabase();
+        } catch (DatabaseConnectionException e) {
+            System.out.println("Exception caught: " + e.getMessage());
+        }
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+Case 1: Database connection successful:
+Database connection successful!
+
+Case 2: Database connection fails (wrong URL or credentials):
+Exception caught: Failed to connect to database: Access denied for user 'root'@'localhost' (using password: YES)
+</pre>
+
+    <p><strong>Explanation:</strong></p>
+    <ul>
+      <li>The <code>connectToDatabase</code> method attempts to connect using JDBC.</li>
+      <li>If connection fails, it throws a custom <code>DatabaseConnectionException</code>.</li>
+      <li>The <code>try-catch</code> block in <code>main</code> handles the exception and prints the error.</li>
+    </ul>
+  </main>
+
+</body>
+</html>

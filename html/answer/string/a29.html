@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Multithreading Programs 1-5</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Multithreading Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header> -->
+
+  <main>
+    <h1>Java String Programs </h1>
+
+    <h2>29. Program to find the most repeated word in a text file</h2>
+<pre>
+import java.io.*;
+import java.util.*;
+
+ class Main {
+    public static void main(String[] args) throws Exception {
+        Scanner sc = new Scanner(new File("input.txt")); // read file
+        Map<String, Integer> map = new HashMap<>();
+
+        while (sc.hasNext()) {
+            String word = sc.next().toLowerCase().replaceAll("[^a-z]", ""); // remove punctuation
+            if (word.isEmpty()) continue;
+            map.put(word, map.getOrDefault(word, 0) + 1); // count frequency
+        }
+        sc.close();
+
+        String maxWord = "";
+        int maxCount = 0;
+        for (String w : map.keySet()) {
+            if (map.get(w) > maxCount) {
+                maxCount = map.get(w);
+                maxWord = w;
+            }
+        }
+
+        System.out.println("Most repeated word: " + maxWord);
+        System.out.println("Frequency: " + maxCount);
+    }
+}
+
+</pre>
+
+
+  </main>
+
+</body>
+</html>

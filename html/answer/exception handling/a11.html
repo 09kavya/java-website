@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Program - Example of throws Keyword</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Program to Show an Example of <code>throws</code> Keyword</h1>
+
+    <h2>Program:</h2>
+<pre>
+import java.io.*;
+
+public class ThrowsExample {
+
+    // Method declares that it may throw IOException
+    public static void readFile(String fileName) throws IOException {
+        FileReader fr = new FileReader(fileName);
+        BufferedReader br = new BufferedReader(fr);
+        String line = br.readLine();
+        System.out.println("First line in the file: " + line);
+        br.close();
+    }
+
+    public static void main(String[] args) {
+        String fileName = "example.txt"; // Replace with your file name
+        try {
+            readFile(fileName);
+        } catch (IOException e) {
+            System.out.println("Exception caught: " + e.getMessage());
+        }
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+Case 1: File exists and has content:
+First line in the file: Hello World
+
+Case 2: File does not exist:
+Exception caught: example.txt (No such file or directory)
+</pre>
+
+    <p><strong>Explanation:</strong></p>
+    <ul>
+      <li>The method <code>readFile</code> declares using <code>throws IOException</code> that it may throw an IOException.</li>
+      <li>The <code>main</code> method calls <code>readFile</code> inside a <code>try-catch</code> block to handle the exception.</li>
+      <li>This demonstrates how the <code>throws</code> keyword allows exception propagation from a method.</li>
+    </ul>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Super, Overriding & Abstract Programs (11–20)</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #fdfdfd; color: #222; padding: 25px; line-height: 1.7; }
+    h1 { text-align: center; color: #1d3557; }
+    h2 { color: #0077b6; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 40px 0; }
+  </style>
+</head>
+<body>
+
+<h1>Java Super, Overriding & Abstract Programs </h1>
+
+
+<!-- Program 20 -->
+<h2>20. Abstract class Shape3D → Sphere & Cube</h2>
+<pre><code>
+abstract class Shape3D {
+    abstract double calculateVolume();
+    abstract double calculateSurfaceArea();
+}
+
+class Sphere extends Shape3D {
+    double radius;
+    Sphere(double r){ radius=r; }
+    double calculateVolume(){ return 4/3.0 * Math.PI * radius*radius*radius; }
+    double calculateSurfaceArea(){ return 4 * Math.PI * radius*radius; }
+}
+
+class Cube extends Shape3D {
+    double side;
+    Cube(double s){ side=s; }
+    double calculateVolume(){ return side*side*side; }
+    double calculateSurfaceArea(){ return 6*side*side; }
+}
+
+class TestShape3D {
+    public static void main(String[] args) {
+        Shape3D s = new Sphere(3);
+        Shape3D c = new Cube(2);
+        System.out.println("Sphere volume: "+s.calculateVolume());
+        System.out.println("Sphere surface area: "+s.calculateSurfaceArea());
+        System.out.println("Cube volume: "+c.calculateVolume());
+        System.out.println("Cube surface area: "+c.calculateSurfaceArea());
+    }
+}
+</code></pre>
+<b>Output:</b>
+<pre>
+Sphere volume: 113.09733552923255
+Sphere surface area: 113.09733552923255
+Cube volume: 8.0
+Cube surface area: 24.0
+</pre>
+
+</body>
+</html>

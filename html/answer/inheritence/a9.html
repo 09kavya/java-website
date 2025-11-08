@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Inheritance Programs (1–10)</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #fafafa; color: #222; padding: 25px; line-height: 1.7; }
+    h1 { text-align: center; color: #1d3557; }
+    h2 { color: #0077b6; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 40px 0; }
+  </style>
+</head>
+<body>
+
+<h1>Java Inheritance Programs </h1>
+
+
+<!-- Program 9 -->
+<h2>9. Vehicle Hierarchy (Truck, Car, Motorcycle)</h2>
+<pre><code>
+// File: VehicleHierarchy.java
+class Vehicle {
+    String make, model, fuelType;
+    int year;
+
+    Vehicle(String make, String model, int year, String fuelType) {
+        this.make = make;
+        this.model = model;
+        this.year = year;
+        this.fuelType = fuelType;
+    }
+
+    void showDetails() {
+        System.out.println(year + " " + make + " " + model + " (" + fuelType + ")");
+    }
+}
+
+class Truck extends Vehicle {
+    Truck(String make, String model, int year, String fuelType) {
+        super(make, model, year, fuelType);
+    }
+
+    void fuelEfficiency() {
+        System.out.println("Truck fuel efficiency: 8 km/l");
+    }
+}
+
+class Car extends Vehicle {
+    Car(String make, String model, int year, String fuelType) {
+        super(make, model, year, fuelType);
+    }
+
+    void fuelEfficiency() {
+        System.out.println("Car fuel efficiency: 15 km/l");
+    }
+}
+
+class Motorcycle extends Vehicle {
+    Motorcycle(String make, String model, int year, String fuelType) {
+        super(make, model, year, fuelType);
+    }
+
+    void fuelEfficiency() {
+        System.out.println("Motorcycle fuel efficiency: 40 km/l");
+    }
+
+    public static void main(String[] args) {
+        Truck t = new Truck("Tata", "LPT", 2021, "Diesel");
+        Car c = new Car("Honda", "City", 2022, "Petrol");
+        Motorcycle m = new Motorcycle("Yamaha", "FZ", 2023, "Petrol");
+
+        t.showDetails(); t.fuelEfficiency();
+        c.showDetails(); c.fuelEfficiency();
+        m.showDetails(); m.fuelEfficiency();
+    }
+}
+</code></pre>
+<b>Output:</b>
+<pre>
+2021 Tata LPT (Diesel)
+Truck fuel efficiency: 8 km/l
+2022 Honda City (Petrol)
+Car fuel efficiency: 15 km/l
+2023 Yamaha FZ (Petrol)
+Motorcycle fuel efficiency: 40 km/l
+</pre>
+
+
+</body>
+</html>

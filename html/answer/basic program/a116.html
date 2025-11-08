@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>116. Armstrong Numbers | Java Program</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>116. Write a Java Program to Print All Armstrong Numbers Between 1 to 600 Using Loop</h1>
+
+    <h2>Program:</h2>
+<pre>
+public class ArmstrongNumbers {
+    public static void main(String[] args) {
+        System.out.println("Armstrong numbers between 1 and 600:");
+
+        for (int num = 1; num &lt;= 600; num++) {
+            int sum = 0, temp = num;
+            while (temp != 0) {
+                int digit = temp % 10;
+                sum += digit * digit * digit;
+                temp /= 10;
+            }
+            if (sum == num) {
+                System.out.print(num + " ");
+            }
+        }
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+Armstrong numbers between 1 and 600:
+1 2 3 4 5 6 7 8 9 153 370 371 407
+</pre>
+
+  </main>
+
+</body>
+</html>

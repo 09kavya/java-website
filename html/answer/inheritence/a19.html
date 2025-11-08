@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Super, Overriding & Abstract Programs (11–20)</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #fdfdfd; color: #222; padding: 25px; line-height: 1.7; }
+    h1 { text-align: center; color: #1d3557; }
+    h2 { color: #0077b6; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+    hr { border: none; border-top: 1px solid #ccc; margin: 40px 0; }
+  </style>
+</head>
+<body>
+
+<h1>Java Super, Overriding & Abstract Programs </h1>
+
+<!-- Program 19 -->
+<h2>19. Abstract class Employee → Manager & Programmer</h2>
+<pre><code>
+abstract class Employee {
+    String name;
+    abstract double calculateSalary();
+    abstract void displayInfo();
+}
+
+class Manager extends Employee {
+    double salary;
+    Manager(String n, double s) { name=n; salary=s; }
+    double calculateSalary() { return salary + 5000; }
+    void displayInfo() { System.out.println("Manager: "+name+", Salary: "+calculateSalary()); }
+}
+
+class Programmer extends Employee {
+    double salary;
+    Programmer(String n, double s) { name=n; salary=s; }
+    double calculateSalary() { return salary + 2000; }
+    void displayInfo() { System.out.println("Programmer: "+name+", Salary: "+calculateSalary()); }
+}
+
+class TestEmployee {
+    public static void main(String[] args) {
+        Employee m = new Manager("Riya", 80000);
+        Employee p = new Programmer("Kavya", 70000);
+        m.displayInfo();
+        p.displayInfo();
+    }
+}
+</code></pre>
+<b>Output:</b>
+<pre>
+Manager: Riya, Salary: 85000.0
+Programmer: Kavya, Salary: 72000.0
+</pre>
+
+
+</body>
+</html>

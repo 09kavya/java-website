@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Program - Keyboard Event</title>
+  <link rel="stylesheet" href="answer-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    main {
+      padding-left: 40px;
+      padding-top: 20px;
+      line-height: 1.8;
+    }
+    pre {
+      background-color: #f9f9f9;
+      padding: 15px 25px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fa-brands fa-java"></i>
+        <h2 class="logo-text">Java Programs</h2>
+      </a>
+      <ul class="navmenu">
+        <li><a href="index.html" class="item-link">Home</a></li>
+        <li><a href="java-programs.html" class="item-link">Programs</a></li>
+        <li><a href="about.html" class="item-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Java Program to Handle KeyBoardEvent</h1>
+
+    <h2>Program:</h2>
+<pre>
+import javax.swing.*;
+import java.awt.event.*;
+
+public class KeyEventExample {
+    public static void main(String[] args) {
+        JFrame frame = new JFrame("Keyboard Event Example");
+        frame.setSize(400, 200);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setLayout(null);
+
+        JLabel label = new JLabel("Press any key...");
+        label.setBounds(50, 50, 300, 30);
+
+        frame.addKeyListener(new KeyAdapter() {
+            public void keyPressed(KeyEvent e) {
+                label.setText("Key Pressed: " + KeyEvent.getKeyText(e.getKeyCode()));
+            }
+        });
+
+        frame.add(label);
+        frame.setFocusable(true);
+        frame.setVisible(true);
+    }
+}
+</pre>
+
+    <h2>Output:</h2>
+<pre>
+A window (frame) opens with a label "Press any key...".
+- When you press any key on the keyboard, the label updates to show the pressed key.
+</pre>
+  </main>
+
+</body>
+</html>

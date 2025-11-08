@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Applet Programs (2–5)</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #fafafa; line-height: 1.7; padding: 20px; }
+    h1 { text-align: center; color: #2d3436; }
+    h2 { color: #0b7285; margin-top: 30px; }
+    pre { background: #f1f1f1; padding: 15px 20px; border-radius: 8px; overflow-x: auto; }
+    code { color: #2c3e50; }
+  </style>
+</head>
+<body>
+
+<h1>Java Applet Programs </h1>
+
+
+<!-- Program 3 -->
+<h2>3. Create an applet in Java to draw a circle</h2>
+<pre><code>
+// File: CircleApplet.java
+import java.applet.Applet;
+import java.awt.Graphics;
+
+/*
+<applet code="CircleApplet.class" width="300" height="200">
+</applet>
+*/
+
+public class CircleApplet extends Applet {
+    public void paint(Graphics g) {
+        g.drawOval(80, 40, 100, 100);  // x, y, width, height
+    }
+}
+</code></pre>
+
+<h3>Output:</h3>
+<pre>
+A circle is drawn at the center of the applet window.
+</pre>
+
+
+</body>
+</html>
